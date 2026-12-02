@@ -3543,6 +3543,67 @@ html body #insights .acard.ap,html body #insights .acard.ap:hover{background:lin
 html body #insights .ap-more{background:rgba(255,255,255,.5)!important}
 html body #insights .acard.ap:hover .ap-more{background:#1C2C5A!important}
 
+
+/* facts: Lucide icon chip in the top-right of each cell */
+html body .fgrid2 .fact{position:relative}
+.fact .fi{position:absolute;top:clamp(24px,2.4vw,32px);right:clamp(24px,2.4vw,32px);display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#EEF2FA;color:#34519A;transition:background-color .5s cubic-bezier(.22,1,.36,1),color .5s cubic-bezier(.22,1,.36,1)}
+.fact .fi svg{width:22px;height:22px}
+html body .fgrid2 .fact:hover .fi{background:#1C2C5A;color:#fff}
+@media (max-width:720px){.fact .fi{width:40px;height:40px;border-radius:12px}.fact .fi svg{width:19px;height:19px}}
+@media (max-width:720px){.fact .fi{position:static;margin-bottom:14px}}
+
+/* =====================================================================
+   GLANCE STRIP — slim: navy title cell + four stat cells
+   ===================================================================== */
+html body .facts.gs{padding-top:clamp(40px,4.4vw,64px)!important;padding-bottom:clamp(40px,4.4vw,64px)!important}
+.gs-strip{display:grid;grid-template-columns:auto 1fr;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px #E4E8F0;overflow:hidden}
+html body .gs .gs-h{display:flex;align-items:center;margin:0;padding:0 clamp(26px,2.6vw,40px);min-width:clamp(200px,17vw,250px);background:linear-gradient(135deg,#1C2C5A 0%,#25397A 50%,#2E4B9B 85%,#3A62C0 100%);color:#fff;font-size:clamp(1.25rem,1.6vw,1.6rem);font-weight:500;letter-spacing:-.025em;line-height:1.12}
+.gs-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.sc{position:relative;display:flex;align-items:center;gap:14px;padding:clamp(22px,2vw,28px) clamp(18px,1.8vw,28px);min-width:0}
+.sc+.sc::before{content:'';position:absolute;left:0;top:24%;bottom:24%;width:1px;background:#E4E8F0}
+.sc-ic{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#34519A;background:#EEF2FA;overflow:hidden;transition:color .5s cubic-bezier(.22,1,.36,1)}
+.sc-ic::before{content:'';position:absolute;inset:0;background:linear-gradient(125deg,#1C2C5A,#2E4B9B 70%,#3A62C0);opacity:0;transition:opacity .5s cubic-bezier(.22,1,.36,1)}
+.sc-ic svg{position:relative;width:21px;height:21px;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.sc:hover .sc-ic{color:#fff}.sc:hover .sc-ic::before{opacity:1}.sc:hover .sc-ic svg{transform:rotate(-12deg)}
+.sc b{flex:none;font-size:clamp(2rem,2.7vw,2.75rem);font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(120deg,#1C2C5A 10%,#3A62C0 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sc-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sc-t strong{font-size:.92rem;font-weight:600;color:#1C2C5A;line-height:1.2}
+.sc-t small{font-size:.8rem;color:#5B6578;line-height:1.3}
+@media (max-width:1180px){.sc-ic{display:none}}
+@media (max-width:900px){
+  .gs-strip{grid-template-columns:1fr}
+  html body .gs .gs-h{padding:18px 22px;min-width:0}
+  html body .gs .gs-h br{display:none}
+  .gs-list{grid-template-columns:1fr 1fr}
+  .sc-ic{display:grid}
+  .sc:nth-child(3)::before{display:none}
+  .sc:nth-child(n+3){box-shadow:inset 0 1px 0 #E4E8F0}
+}
+@media (max-width:560px){
+  .sc{flex-direction:column;align-items:flex-start;gap:10px;padding:18px}
+  .sc-ic{width:38px;height:38px}.sc-ic svg{width:18px;height:18px}
+  .sc b{font-size:2.1rem}
+}
+
+html body .gs .gs-h{display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;font-size:clamp(1.2rem,1.5vw,1.5rem)!important;line-height:1.15!important;letter-spacing:-.025em!important;font-weight:500!important;color:#fff!important}
+html body .gs .gs-h span{display:block}
+.sc{align-items:center;gap:16px}
+.sc-t{gap:2px}
+
+
+@media (max-width:900px){html body .gs .gs-h{flex-direction:row;gap:.3em}}
+html body .gs .sc{padding-top:calc(clamp(22px,2vw,28px) + 10px);padding-bottom:calc(clamp(22px,2vw,28px) + 10px)}
+@media (max-width:560px){html body .gs .sc{padding-top:22px;padding-bottom:22px}}
+html body .gs .gs-h{min-width:clamp(180px,14vw,220px);padding:0 clamp(22px,2.2vw,34px)}
+html body .gs .sc{gap:12px;padding-left:clamp(16px,1.5vw,24px);padding-right:clamp(16px,1.5vw,24px)}
+html body .gs .sc>b{font-size:clamp(1.9rem,2.3vw,2.4rem)}
+html body .gs .sc-ic{width:42px;height:42px}
+@media (max-width:1400px) and (min-width:901px){.sc-t small{display:none}}
+@media (max-width:1180px){html body .gs .sc-ic{display:none}}
+@media (max-width:900px){html body .gs .sc-ic{display:grid}}
+@media (max-width:900px){html body .gs .gs-h{padding:18px 22px;min-width:0;font-size:1.25rem!important}}
+@media (max-width:560px){html body .gs .sc{flex-direction:column;align-items:flex-start;gap:10px;padding:22px 18px}html body .gs .sc-ic{width:38px;height:38px}html body .gs .sc>b{font-size:2.1rem}}
+@media (max-width:900px){html body .gs .gs-h{justify-content:flex-start;text-align:left}}
 </style>
 </head>
 <body>
@@ -3770,13 +3831,15 @@ html body #insights .acard.ap:hover .ap-more{background:#1C2C5A!important}
   </div>
 </section>
 
-<section class="facts px" aria-label="Growsic at a glance">
-  <h2 class="facts-h">Growsic at a glance</h2>
-  <div class="fgrid2">
-    <div class="fact"><b>4</b><span>Markets</span><p>India, the UAE, the United Kingdom and the United States.</p></div>
-    <div class="fact"><b>15</b><span>Specialist services</span><p>From business advisory and Virtual CFO to NBFC and RBI compliance.</p></div>
-    <div class="fact"><b>12</b><span>Industries</span><p>Startups, MSMEs, family businesses, healthcare, hospitality and more.</p></div>
-    <div class="fact"><b>360°</b><span>Financial solutions</span><p>Strategy, regulation, reporting and cross-border work under one roof.</p></div>
+<section class="facts px gs" aria-labelledby="gs-h">
+  <div class="gs-strip">
+    <h2 id="gs-h" class="gs-h"><span>Growsic</span><span>at a glance</span></h2>
+    <ul class="gs-list">
+      <li class="sc"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><b data-n="4">4</b><span class="sc-t"><strong>Markets</strong><small>India, UAE, UK, US</small></span></li>
+      <li class="sc"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><b data-n="15">15</b><span class="sc-t"><strong>Specialist services</strong><small>Advisory to RBI compliance</small></span></li>
+      <li class="sc"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><b data-n="12">12</b><span class="sc-t"><strong>Industries</strong><small>Startups to family groups</small></span></li>
+      <li class="sc"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.341 6.484A10 10 0 0 1 10.266 21.85"/><path d="M3.659 17.516A10 10 0 0 1 13.74 2.152"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/></svg></span><b data-n="360" data-s="°">360°</b><span class="sc-t"><strong>Financial solutions</strong><small>Under one roof</small></span></li>
+    </ul>
   </div>
 </section>
 
@@ -4090,7 +4153,8 @@ if(ANIM){
   gsap.from('.bx',{y:60,opacity:0,duration:1.1,stagger:.08,ease:'expo.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.bento',start:'top 85%'}});
 
   gsap.from('.hcard',{y:60,opacity:0,duration:1.1,stagger:.08,ease:'expo.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.hgrid',start:'top 85%'}});
-  gsap.from('.fact',{y:30,opacity:0,duration:1,stagger:.08,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.fgrid2',start:'top 88%'}});
+  gsap.from('.gs-strip',{y:24,opacity:0,duration:1,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.gs-strip',start:'top 90%'}});
+  document.querySelectorAll('.sc b[data-n]').forEach(el=>{const n=+el.dataset.n,sx=el.dataset.s||'',o={v:0};gsap.to(o,{v:n,duration:1.6,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true},onStart(){el.textContent='0'+sx},onUpdate(){el.textContent=Math.round(o.v)+sx}})});
   // first pillar plays on arrival (not scrubbed)
 
   gsap.utils.toArray('.d-lg').forEach(h=>gsap.from(h,{y:50,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}}));
