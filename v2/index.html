@@ -4079,6 +4079,15 @@ html body .gm-help-ic{position:relative;overflow:hidden;width:40px!important;hei
 html body .gm-help-ic::after{content:'';position:absolute;left:-30%;top:-70%;width:160%;height:110%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.3),rgba(255,255,255,0));pointer-events:none}
 html body .gm-help-ic svg{position:relative;z-index:1;width:19px!important;height:19px!important;color:#fff!important;stroke:#fff!important}
 html body .gm-help:hover .gm-help-ic{transform:translateY(-1px) rotate(-4deg)}
+html body section.bento-sec .bento{padding-bottom:0!important;margin-bottom:0!important}
+@media (max-width:900px){html body section.bento-sec .bento{padding-bottom:14px!important}}
+/* one standard gap between sections */
+:root{--sec-y:clamp(48px,5.6vw,80px)!important}
+/* soft lift shadow on plan, service and finder cards (no hairline border) */
+html body #plans .door,html body #plans .door:hover,html body #plans .doors .door.pick,html body #plans .doors:not(.asked) .door.pick,html body #plans .doors:not(.asked) .door.pick:hover,
+html body .help .hgrid .hcard,html body .help .hgrid .hcard:hover,
+html body #plans .fq-side{border:0!important;box-shadow:0 10px 30px -5px rgba(0,0,0,.1)!important}
+@media (max-width:900px){html body #plans .doors,html body .help .hgrid{padding-bottom:30px!important;margin-bottom:-22px!important}}
 </style>
 </head>
 <body>
@@ -4847,5 +4856,16 @@ document.querySelectorAll('.hgrid,.bento,.doors,#itiles').forEach(rail=>{
 });})();
 </script>
 <script>document.querySelectorAll('[data-nolink]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));</script>
+<script>
+/* section rhythm: neighbours on the same background share one gap instead of stacking two */
+(function(){
+  function bg(el){while(el&&el!==document.documentElement){var c=getComputedStyle(el);if(c.backgroundImage!=='none')return c.backgroundImage;if(c.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.backgroundColor!=='transparent')return c.backgroundColor;el=el.parentElement}return 'base'}
+  function run(){var secs=[].slice.call(document.querySelectorAll('main>section:not(.hl)'));
+    secs.forEach(function(s){s.style.removeProperty('padding-bottom')});
+    for(var i=0;i<secs.length-1;i++){if(secs[i].nextElementSibling===secs[i+1]&&bg(secs[i])===bg(secs[i+1]))secs[i].style.setProperty('padding-bottom','0px','important')}
+    if(window.ScrollTrigger)ScrollTrigger.refresh()}
+  if(document.readyState==='complete')run();else window.addEventListener('load',run);
+})();
+</script>
 </body>
 </html>
