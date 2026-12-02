@@ -3910,6 +3910,175 @@ html body .finder .fq-row legend span::before{color:#34519A!important}
 
 /* insights + global headings: two lines on every width */
 html body #insights .ins-top h2 br,html body .glob-head h2 br{display:inline!important}
+
+/* glance strip: number sits above the title */
+html body .gs .sc-t b{display:block;margin:0 0 8px;font-size:clamp(1.9rem,2.3vw,2.4rem)}
+
+/* footer: copyright + social row sits at the very bottom, under the wordmark */
+.f-bottom{position:relative;z-index:2}
+html body footer .f-bottom .legal{margin:0!important;padding:22px 0 26px!important;border-top:1px solid rgba(255,255,255,.14)!important}
+
+/* industries panel title: at most two lines */
+@media (min-width:721px){html body .ind-panel .ind-t{max-width:19ch!important;font-size:clamp(1.45rem,2.05vw,2.15rem)!important;line-height:1.1!important;text-wrap:balance}}
+
+/* industries title on mid widths */
+@media (min-width:721px) and (max-width:1100px){html body .ind-panel .ind-t{font-size:1.3rem!important;max-width:none!important}}
+
+/* clients: navy gradient tiles, white marks; hover lightens in place (no lift, nothing clipped) */
+html body .trust .tl{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(130deg,#1C2C5A 0%,#25397A 50%,#2E4B9B 85%,#3A62C0 100%)!important;box-shadow:none!important;transform:none!important;transition:none}
+html body .trust .tl::after{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(130deg,#25397A 0%,#2E4B9B 55%,#3A62C0 90%,#4A72D0 100%);opacity:0;transition:opacity .6s cubic-bezier(.22,1,.36,1)}
+html body .trust .tl:hover{transform:none!important;box-shadow:none!important;background:linear-gradient(130deg,#1C2C5A 0%,#25397A 50%,#2E4B9B 85%,#3A62C0 100%)!important}
+html body .trust .tl:hover::after{opacity:1}
+html body .trust .tl .tl-m svg{color:#fff!important}
+html body .trust .tl .tl-m b{color:#fff!important}
+html body .trust .tl .tl-m small{color:rgba(255,255,255,.7)!important}
+html body .trust .tl .tl-m{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+html body .trust .tl:hover .tl-m{transform:scale(1.18)}
+@media (max-width:720px){html body .trust .tl:hover .tl-m{transform:scale(1.04)}}
+
+/* plan result heading ("Basic") a little smaller */
+html body .finder .f-out b{font-size:clamp(2.6rem,4vw,3.8rem)!important}
+
+/* finder heading matches the section headings */
+html body .finder #fk{font-size:clamp(2rem,3.1vw,3.1rem)!important;font-weight:600!important;letter-spacing:-.035em!important;line-height:1.08!important;color:#16234A!important}
+/* plan result heading: smaller */
+html body .finder .f-out b{font-size:clamp(2.3rem,3.2vw,3rem)!important;letter-spacing:-.04em!important;line-height:1!important}
+
+/* bento tags: same white pill as the other cards (no dot, no glass) */
+html body .bento .bx.img .btag,html body .bento .bx.card .bk{background:#fff!important;color:#1C2C5A!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important;font-size:.78rem!important;font-weight:600!important;padding:6px 11px!important;height:auto!important;border-radius:999px!important}
+html body .bento .bx.img .btag::before,html body .bento .bx.card .bk::before{display:none!important}
+
+/* region switch: India flag */
+html body .gh-region a{display:inline-flex;align-items:center;gap:7px}
+.gh-region .rg-flag{width:18px!important;height:12px!important;flex:none;border-radius:2px;stroke:none;box-shadow:0 0 0 .5px rgba(255,255,255,.35)}
+
+/* search results: icon chips */
+html body #ghRes a>i{display:grid!important;place-items:center;font-size:0!important;color:#34519A!important;background:#EEF2FA!important;position:relative;overflow:hidden;isolation:isolate;transition:color .5s cubic-bezier(.22,1,.36,1)}
+html body #ghRes a>i::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(125deg,#1C2C5A,#2E4B9B 70%,#3A62C0);opacity:0;transition:opacity .5s cubic-bezier(.22,1,.36,1)}
+html body #ghRes a>i svg{width:18px;height:18px}
+html body #ghRes a:hover>i,html body #ghRes a[aria-selected="true"]>i{color:#fff!important}
+html body #ghRes a:hover>i::before,html body #ghRes a[aria-selected="true"]>i::before{opacity:1}
+/* search close (Esc): brand blue */
+html body .gs-close{background:linear-gradient(125deg,#1C2C5A,#25397A 50%,#2E4B9B)!important;color:#fff!important;border-radius:999px!important;padding:0 16px!important}
+html body .gs-close:hover{background:linear-gradient(125deg,#25397A,#2E4B9B 50%,#3A62C0)!important;color:#fff!important}
+/* region flag: tighter gap */
+html body .gh-region a[aria-current]{gap:6px!important}
+
+/* region flag: waving, a soft drop shadow for depth; no extra gap */
+html body .gh-region .rg-flag{width:22px!important;height:16px!important;margin:0!important;border-radius:0;box-shadow:none;filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35))}
+html body .gh-region a[aria-current]{gap:7px!important}
+
+html body .gh-region .rg-flag{width:21px!important;height:14px!important;border-radius:2.5px;filter:drop-shadow(0 1.5px 1.2px rgba(0,0,0,.4)) drop-shadow(0 0 .5px rgba(0,0,0,.3))}
+
+/* =====================================================================
+   GLANCE STRIP v3 — navy title panel, white inner card with rounded
+   left edge, big soft icon tiles, bold numbers, grey labels
+   ===================================================================== */
+html body .gs .gs-strip{position:relative;grid-template-columns:clamp(220px,18vw,270px) 1fr;border-radius:26px;background:linear-gradient(135deg,#1C2C5A 0%,#25397A 55%,#2E4B9B 100%);box-shadow:0 0 0 1px #E6EAF2,0 18px 40px -30px rgba(28,44,90,.35);overflow:hidden}
+html body .gs .gs-h{position:relative;overflow:hidden;background:transparent!important;padding:0 clamp(26px,2.6vw,40px)!important;font-size:clamp(1.4rem,1.8vw,1.85rem)!important;font-weight:600!important;line-height:1.15!important;letter-spacing:-.025em!important}
+html body .gs .gs-h::after{content:'';position:absolute;left:-30%;right:-10%;bottom:-60%;height:120%;border-radius:50%;border-top:1px solid rgba(255,255,255,.12);box-shadow:inset 0 30px 40px -30px rgba(120,150,230,.25);pointer-events:none}
+html body .gs .gs-list{position:relative;background:#fff;border-radius:24px 0 0 24px;margin-left:-4px}
+html body .gs .sc{gap:20px!important;padding:clamp(26px,2.4vw,34px) clamp(20px,2vw,32px)!important}
+html body .gs .sc+.sc::before{top:22%;bottom:22%;background:#E6EAF2}
+html body .gs .sc-ic{display:grid!important;width:64px!important;height:64px!important;border-radius:18px!important;background:linear-gradient(150deg,#F1F3FC,#E6EAF8)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 1px 0 rgba(28,44,90,.04)}
+html body .gs .sc-ic::before{display:none!important}
+html body .gs .sc-ic svg{width:30px!important;height:30px!important;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+html body .gs .sc:hover .sc-ic svg{transform:translateY(-2px) scale(1.06)}
+html body .gs .sc-t b{margin:0 0 6px!important;font-size:clamp(2rem,2.6vw,2.7rem)!important;font-weight:700!important;letter-spacing:-.045em!important;color:#16234A!important;background:none!important;-webkit-text-fill-color:#16234A!important}
+html body .gs .sc-t strong{font-size:clamp(.95rem,1.1vw,1.1rem)!important;font-weight:500!important;color:#5B6578!important}
+html body .gs .sc-t small{display:none!important}
+@media (max-width:1180px) and (min-width:901px){html body .gs .sc-ic{width:52px!important;height:52px!important;border-radius:15px!important}html body .gs .sc-ic svg{width:24px!important;height:24px!important}html body .gs .sc{gap:14px!important}}
+@media (max-width:900px){
+  html body .gs .gs-strip{grid-template-columns:1fr}
+  html body .gs .gs-h{padding:22px 24px 34px!important;font-size:1.4rem!important}
+  html body .gs .gs-list{border-radius:24px 24px 0 0;margin:-14px 0 0}
+}
+@media (max-width:560px){
+  html body .gs .sc{flex-direction:column;align-items:flex-start;gap:14px!important;padding:22px 18px!important}
+  html body .gs .sc-ic{width:50px!important;height:50px!important;border-radius:15px!important}
+  html body .gs .sc-ic svg{width:24px!important;height:24px!important}
+  html body .gs .sc-t b{font-size:2.1rem!important}
+}
+
+/* glance v3: fit four cells on one line at laptop widths */
+html body .gs .gs-strip{grid-template-columns:clamp(200px,16vw,250px) 1fr}
+html body .gs .sc{gap:16px!important;padding:clamp(24px,2.2vw,32px) clamp(16px,1.6vw,28px)!important}
+html body .gs .sc-t{min-width:0}
+html body .gs .sc-t strong{white-space:nowrap;font-size:clamp(.9rem,1.05vw,1.08rem)!important}
+html body .gs .sc-t b{font-size:clamp(1.9rem,2.35vw,2.6rem)!important}
+@media (max-width:1360px) and (min-width:901px){html body .gs .sc-ic{width:54px!important;height:54px!important;border-radius:16px!important}html body .gs .sc-ic svg{width:26px!important;height:26px!important}}
+@media (max-width:560px){html body .gs .sc-t strong{white-space:normal}}
+/* closed drawer stays out of rendering on desktop */
+.gd[hidden],.gd-scrim[hidden]{display:none!important}
+
+/* glance icons: premium gradient tile, glossy top edge, white duotone glyph */
+html body .gs .sc-ic{position:relative;overflow:hidden;background:linear-gradient(145deg,#25397A 0%,#2E4B9B 50%,#4A72D0 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 16px -8px rgba(10,20,60,.45),0 8px 16px -10px rgba(46,75,155,.6)!important;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+html body .gs .sc-ic::after{content:'';position:absolute;left:-30%;top:-60%;width:160%;height:100%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none}
+html body .gs .sc-ic svg{position:relative;z-index:1;stroke-width:1.8;filter:drop-shadow(0 1px 1px rgba(10,20,60,.35))}
+html body .gs .sc:hover .sc-ic{transform:translateY(-2px)}
+html body .gs .sc:hover .sc-ic svg{transform:scale(1.06)}
+/* mid widths: icon above number so nothing clips */
+@media (max-width:1180px) and (min-width:901px){
+  html body .gs .sc{flex-direction:column;align-items:flex-start;gap:14px!important}
+  html body .gs .gs-strip{grid-template-columns:190px 1fr}
+}
+
+@media (max-width:900px){
+  html body .gs .gs-strip{grid-template-columns:1fr!important}
+  html body .gs .gs-h{flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:.3em;padding:22px 24px 36px!important;font-size:1.4rem!important;text-align:left}
+  html body .gs .gs-h span{display:inline!important}
+  html body .gs .gs-list{border-radius:24px 24px 0 0!important;margin:-14px 0 0!important;grid-template-columns:1fr 1fr!important}
+}
+
+/* =====================================================================
+   ONE SECTION RHYTHM — every section below the hero uses the same
+   top and bottom padding (104px desktop, 56px phone)
+   ===================================================================== */
+:root{--sec-y:clamp(56px,7.2vw,104px)}
+html body main>section:not(.hl){padding-top:var(--sec-y)!important;padding-bottom:var(--sec-y)!important;margin-top:0!important;margin-bottom:0!important}
+html body .facts.gs{padding-top:var(--sec-y)!important;padding-bottom:var(--sec-y)!important}
+
+/* rhythm: id-level sections and the insights rail follow the same spacing */
+html body main>section#services{padding-top:var(--sec-y)!important;padding-bottom:var(--sec-y)!important}
+html body #insights .car{padding-bottom:12px!important;margin-bottom:-12px!important}
+
+/* glance: illustrated lavender tiles */
+html body .gs .sc-ic{background:none!important;box-shadow:0 6px 14px -10px rgba(46,75,155,.45)!important;border-radius:18px!important;overflow:hidden}
+html body .gs .sc-ic::after,html body .gs .sc-ic::before{display:none!important}
+html body .gs .sc-ic img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform .7s cubic-bezier(.22,1,.36,1)}
+html body .gs .sc:hover .sc-ic img{transform:scale(1.1)}
+@media (max-width:1360px){html body .gs .sc-ic{border-radius:15px!important}}
+
+
+
+/* industries: blue-gradient icon tiles */
+html body #itiles .itile .ii{overflow:hidden;background:none!important;box-shadow:none!important;border-radius:12px!important;padding:0!important}
+html body #itiles .itile .ii img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+html body #itiles .itile:hover .ii img{transform:scale(1.12)}
+html body #itiles .itile .ii-svg{background:linear-gradient(150deg,#EEF2FD,#DCE5FA)!important;color:#1E3A9A!important}
+html body #itiles .itile.on .ii-svg{background:linear-gradient(150deg,#EEF2FD,#DCE5FA)!important;color:#1E3A9A!important;box-shadow:none!important}
+html body #itiles .itile.on .ii{box-shadow:0 0 0 1px rgba(255,255,255,.25)!important}
+@media (max-width:720px){html body #itiles .itile .ii{border-radius:14px!important}}
+/* industries rows: the outgoing row fades out quickly, so rows never stack half-faded */
+@media (min-width:721px){
+  html body #itiles .itile::before{transition:opacity .22s ease-out!important}
+  html body #itiles .itile h3,html body #itiles .itile .iarr{transition:color .22s ease-out,opacity .22s ease-out,transform .5s cubic-bezier(.22,1,.36,1)!important}
+  html body #itiles .itile.on::before{transition:opacity .45s cubic-bezier(.22,1,.36,1)!important}
+  html body #itiles .itile.on h3{transition:color .45s cubic-bezier(.22,1,.36,1)!important}
+}
+html body #itiles .itile .ii img{display:block!important;position:static!important;inset:auto!important;width:100%!important;height:100%!important;opacity:1!important;visibility:visible!important;border-radius:0!important;filter:none!important}
+/* finder step numbers: plain text, no chip */
+html body .finder .fq-row legend span{background:none!important;box-shadow:none!important;width:auto!important;min-width:0!important;height:auto!important;border-radius:0!important;padding:0!important;color:#34519A!important;font-weight:600!important}
+/* industries icon stays above the active-row gradient */
+html body #itiles .itile .ii{position:relative!important;z-index:1!important}
+html body #itiles .itile .ii img{z-index:1!important}
+html body #itiles .itile.on .ii{background:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.3)!important}
+html body #itiles .itile.on .ii.ii-svg,html body #itiles .itile .ii.ii-svg{background:linear-gradient(150deg,#EEF2FD,#DCE5FA)!important;color:#1E3A9A!important}
+/* advisor card: premium icon tile only */
+html body .gm-help-ic{position:relative;overflow:hidden;width:40px!important;height:40px!important;border-radius:12px!important;background:linear-gradient(145deg,#1C2C5A 0%,#2E4B9B 60%,#4A72D0 100%)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 12px -8px rgba(46,75,155,.7)!important;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+html body .gm-help-ic::after{content:'';position:absolute;left:-30%;top:-70%;width:160%;height:110%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.3),rgba(255,255,255,0));pointer-events:none}
+html body .gm-help-ic svg{position:relative;z-index:1;width:19px!important;height:19px!important;color:#fff!important;stroke:#fff!important}
+html body .gm-help:hover .gm-help-ic{transform:translateY(-1px) rotate(-4deg)}
 </style>
 </head>
 <body>
@@ -3918,7 +4087,14 @@ html body #insights .ins-top h2 br,html body .glob-head h2 br{display:inline!imp
 
 <header class="gh" id="gh">
   <div class="gh-util px">
-    <div class="gh-ul"><div class="gh-region" role="group" aria-label="Region"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><a href="#hero" aria-current="true">India</a><a href="#global">Global</a></div><span class="gh-sep" aria-hidden="true"></span><nav class="gh-quick" aria-label="Quick links"><a href="#contact">MSME Workshop</a><a href="#contact">Contact Us</a></nav></div>
+    <div class="gh-ul"><div class="gh-region" role="group" aria-label="Region"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><a href="#hero" aria-current="true"><svg class="rg-flag" viewBox="0 0 30 20" aria-hidden="true"><defs>
+<clipPath id="rgc"><rect width="30" height="20" rx="2.4"/></clipPath>
+<linearGradient id="rgg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".48" stop-color="#fff" stop-opacity=".08"/><stop offset=".52" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+<linearGradient id="rgh" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>
+<g clip-path="url(#rgc)"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/>
+<circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".5"/><path d="M15 10L17.45 10.00M15 10L17.37 10.63M15 10L17.12 11.22M15 10L16.73 11.73M15 10L16.23 12.12M15 10L15.63 12.37M15 10L15.00 12.45M15 10L14.37 12.37M15 10L13.78 12.12M15 10L13.27 11.73M15 10L12.88 11.22M15 10L12.63 10.63M15 10L12.55 10.00M15 10L12.63 9.37M15 10L12.88 8.78M15 10L13.27 8.27M15 10L13.77 7.88M15 10L14.37 7.63M15 10L15.00 7.55M15 10L15.63 7.63M15 10L16.23 7.88M15 10L16.73 8.27M15 10L17.12 8.77M15 10L17.37 9.37" stroke="#000080" stroke-width=".18"/><circle cx="15" cy="10" r=".5" fill="#000080"/>
+<rect width="30" height="20" fill="url(#rgh)"/><rect width="30" height="20" fill="url(#rgg)"/>
+<rect x=".35" y=".35" width="29.3" height="19.3" rx="2.1" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/></g></svg>India</a><a href="#global">Global</a></div><span class="gh-sep" aria-hidden="true"></span><nav class="gh-quick" aria-label="Quick links"><a href="#contact">MSME Workshop</a><a href="#contact">Contact Us</a></nav></div>
     <p class="gh-tag">Global Insight. Strategic Advice. Sustainable Growth.</p>
     <nav class="gh-sec" aria-label="Client"><a class="gh-portal" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Client Portal</a></nav>
   </div>
@@ -4138,13 +4314,13 @@ html body #insights .ins-top h2 br,html body .glob-head h2 br{display:inline!imp
 </section>
 
 <section class="facts px gs" aria-labelledby="gs-h">
-  <div class="gs-strip">
-    <h2 id="gs-h" class="gs-h"><span>Growsic</span><span>at a glance</span></h2>
+  <div class="gs-strip"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1C2C5A"/><stop offset="1" stop-color="#3A62C0"/></linearGradient><linearGradient id="gsf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E4B9B"/><stop offset="1" stop-color="#4A72D0"/></linearGradient></defs></svg>
+    <h2 id="gs-h" class="gs-h"><span>Growsic</span><span>at a Glance</span></h2>
     <ul class="gs-list">
-      <li class="sc"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><b data-n="4">4</b><span class="sc-t"><strong>Markets</strong><small>India, UAE, UK, US</small></span></li>
-      <li class="sc"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><b data-n="15">15</b><span class="sc-t"><strong>Specialist services</strong><small>Advisory to RBI compliance</small></span></li>
-      <li class="sc"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><b data-n="12">12</b><span class="sc-t"><strong>Industries</strong><small>Startups to family groups</small></span></li>
-      <li class="sc"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.341 6.484A10 10 0 0 1 10.266 21.85"/><path d="M3.659 17.516A10 10 0 0 1 13.74 2.152"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/></svg></span><b data-n="360" data-s="°">360°</b><span class="sc-t"><strong>Financial solutions</strong><small>Under one roof</small></span></li>
+      <li class="sc"><span class="sc-ic"><img src="../assets/img/gl-ic-1.png" alt="" width="64" height="64" loading="lazy"></span><span class="sc-t"><b data-n="4">4</b><strong>Markets</strong><small>India, UAE, UK, US</small></span></li>
+      <li class="sc"><span class="sc-ic"><img src="../assets/img/gl-ic-2.png" alt="" width="64" height="64" loading="lazy"></span><span class="sc-t"><b data-n="15">15</b><strong>Specialist services</strong><small>Advisory to RBI compliance</small></span></li>
+      <li class="sc"><span class="sc-ic"><img src="../assets/img/gl-ic-3.png" alt="" width="64" height="64" loading="lazy"></span><span class="sc-t"><b data-n="12">12</b><strong>Industries</strong><small>Startups to family groups</small></span></li>
+      <li class="sc"><span class="sc-ic"><img src="../assets/img/gl-ic-4.png" alt="" width="64" height="64" loading="lazy"></span><span class="sc-t"><b data-n="360" data-s="°">360°</b><strong>Financial solutions</strong><small>Under one roof</small></span></li>
     </ul>
   </div>
 </section>
@@ -4262,11 +4438,12 @@ html body #insights .ins-top h2 br,html body .glob-head h2 br{display:inline!imp
       <div><h4>Firm</h4><ul><li><a href="#">About</a></li><li><a href="#">Industries</a></li><li><a href="#">Global presence</a></li><li><a href="#">Careers</a></li><li><a href="#">Client portal</a></li></ul></div>
       <div><h4>Connect</h4><ul><li><a href="#">Contact us</a></li><li><a href="#">MSME workshop</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms of use</a></li></ul></div>
     </div>
-    <div class="legal">
-      <p class="f-loc"><b>Offices in Kochi.</b> Client support in Dubai, London and New York.</p><p>&copy; <span id="yr"></span> Growsic</p><ul class="f-soc" aria-label="Growsic on social media"><li><a href="#" aria-label="Growsic on LinkedIn" data-nolink><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a></li><li><a href="#" aria-label="Growsic on X" data-nolink><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li><li><a href="#" aria-label="Growsic on Instagram" data-nolink><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a></li><li><a href="#" aria-label="Growsic on Facebook" data-nolink><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li><li><a href="#" aria-label="Growsic on YouTube" data-nolink><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a></li></ul>
-    </div>
+    
   </div>
   <div class="wordmark" aria-hidden="true">Growsic</div>
+  <div class="f-bottom px"><div class="legal">
+      <p>&copy; <span id="yr"></span> Growsic</p><ul class="f-soc" aria-label="Growsic on social media"><li><a href="#" aria-label="Growsic on LinkedIn" data-nolink><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a></li><li><a href="#" aria-label="Growsic on X" data-nolink><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li><li><a href="#" aria-label="Growsic on Instagram" data-nolink><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a></li><li><a href="#" aria-label="Growsic on Facebook" data-nolink><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li><li><a href="#" aria-label="Growsic on YouTube" data-nolink><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a></li></ul>
+    </div></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -4380,7 +4557,7 @@ document.getElementById('doors').innerHTML=PLANS.map((p,i)=>`
   <div class="dbody"><h3>${p.n}</h3><p class="for">${p.for}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul>${XB(p.mid?'onblue':'','#contact','Ask about '+p.n)}</div>
 </article>`).join('');
 const IIC=["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z\"/><path d=\"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\"/><path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0\"/><path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"/><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"/><path d=\"M15 2v2\"/><path d=\"M15 20v2\"/><path d=\"M2 15h2\"/><path d=\"M2 9h2\"/><path d=\"M20 15h2\"/><path d=\"M20 9h2\"/><path d=\"M9 2v2\"/><path d=\"M9 20v2\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\"/><path d=\"M3 6h18\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"M17 18h1\"/><path d=\"M12 18h1\"/><path d=\"M7 18h1\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"/><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"/><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"/><path d=\"M10 6h4\"/><path d=\"M10 10h4\"/><path d=\"M10 14h4\"/><path d=\"M10 18h4\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.9 16.1C1 12.2 1 5.8 4.9 1.9\"/><path d=\"M7.8 4.7a6.14 6.14 0 0 0-.8 7.5\"/><circle cx=\"12\" cy=\"9\" r=\"2\"/><path d=\"M16.2 4.8c2 2 2.26 5.11.8 7.47\"/><path d=\"M19.1 1.9a9.96 9.96 0 0 1 0 14.1\"/><path d=\"M9.5 18h5\"/><path d=\"m8 22 4-11 4 11\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/><path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 4v16\"/><path d=\"M2 8h18a2 2 0 0 1 2 2v10\"/><path d=\"M2 17h20\"/><path d=\"M6 8v9\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"/><path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\"/><path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/></svg>"];
-if(document.getElementById('itiles'))document.getElementById('itiles').innerHTML=INDS.map(([n,d,img],i)=>`<a class="itile" href="#contact"><img loading="lazy" ${IM(SLOTS.inds[i],img,700)} alt=""><span class="ii">${IIC[i]}</span><h3>${n.replace('&','&amp;')}</h3><p>${d}</p><span class="iarr"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></a>`).join('');
+if(document.getElementById('itiles'))document.getElementById('itiles').innerHTML=INDS.map(([n,d,img],i)=>`<a class="itile" href="#contact"><img loading="lazy" ${IM(SLOTS.inds[i],img,700)} alt=""><span class="ii${i===5?' ii-svg':''}">${i===5?IIC[i]:`<img src="../assets/img/ind-ic-${i}.png" alt="" width="44" height="44" loading="lazy">`}</span><h3>${n.replace('&','&amp;')}</h3><p>${d}</p><span class="iarr"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></a>`).join('');
 document.querySelectorAll('.cty').forEach(c=>{['mouseenter','focus','click'].forEach(ev=>c.addEventListener(ev,()=>{document.querySelectorAll('.cty').forEach(o=>o.classList.toggle('on',o===c))}))});
 
 /* ===================== UI ===================== */
@@ -4514,13 +4691,14 @@ if(ANIM){
   const seen=new Set(),idx=[...gh.querySelectorAll('.gm a.gm-item')].map(a=>({t:a.querySelector('.gm-n').textContent.trim(),k:a.dataset.kind,h:a.getAttribute('href')})).filter(x=>!seen.has(x.t)&&seen.add(x.t));
   let hits=[],sel=-1;
   const close=()=>{res.hidden=true;q.setAttribute('aria-expanded','false');sel=-1};
+  const GSI={"landmark":"<path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/><path d=\"M10 18v-7\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"m12 2 8 5H4z\"/>","calc":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M8 6h8\"/><path d=\"M16 14v4\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>","trend":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","coins":"<circle cx=\"8\" cy=\"8\" r=\"6\"/><path d=\"M18.09 10.37A6 6 0 1 1 10.34 18\"/><path d=\"M7 6h1v4\"/><path d=\"m16.71 13.88.7.71-2.82 2.82\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>","compass":"<path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","bldg":"<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"/><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"/><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"/><path d=\"M10 6h4\"/><path d=\"M10 10h4\"/><path d=\"M10 14h4\"/><path d=\"M10 18h4\"/>","file":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>"};const gsIco=(t,k)=>{const m=[[/IPO|Listing/i,'trend'],[/NBFC|Registration|Formation|RBI/i,'landmark'],[/CFO|Accounting|Reporting|Financial Management/i,'calc'],[/International|Cross|Global|NRI|Market/i,'globe'],[/Tax|Compliance|Risk|Governance/i,'shield'],[/Fundrais|Capital|Corporate Finance|Investment|Transaction/i,'coins'],[/Family|Wealth|Succession/i,'users'],[/Strategy|Advisory/i,'compass']];let n=(m.find(x=>x[0].test(t))||[])[1];if(!n)n=/industr/i.test(k)?'bldg':/about|firm/i.test(k)?'file':'compass';return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+GSI[n]+'</svg>'};
   const render=()=>{
     const v=q.value.trim().toLowerCase();
     const POP=['NBFC Registration & Compliance Support','Virtual CFO & Financial Management','IPO Readiness & Listing Support','International Business Support'];
     hits=v?idx.filter(x=>x.t.toLowerCase().includes(v)).slice(0,6):idx.filter(x=>POP.includes(x.t));sel=-1;
     const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');const hl=t=>{if(!v)return esc(t);const i=t.toLowerCase().indexOf(v);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+v.length))+'</mark>'+esc(t.slice(i+v.length))};
     const CH='<svg class="gr-go" viewBox="4 4 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
-    res.innerHTML='<li class="hd"><span>'+(v?(hits.length?hits.length+' result'+(hits.length>1?'s':''):'No results'):'Popular searches')+'</span></li>'+(hits.length?hits.map((x,i)=>'<li><a role="option" id="ghr'+i+'" href="'+x.h+'"><i aria-hidden="true">'+esc(x.t.replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join(''))+'</i><span class="gr-t"><b>'+hl(x.t)+'</b><small>'+x.k+'</small></span>'+CH+'</a></li>').join(''):'<li class="none">Nothing for “'+esc(q.value.trim())+'”. Try NBFC, tax or IPO.</li>');
+    res.innerHTML='<li class="hd"><span>'+(v?(hits.length?hits.length+' result'+(hits.length>1?'s':''):'No results'):'Popular searches')+'</span></li>'+(hits.length?hits.map((x,i)=>'<li><a role="option" id="ghr'+i+'" href="'+x.h+'"><i aria-hidden="true">'+gsIco(x.t,x.k)+'</i><span class="gr-t"><b>'+hl(x.t)+'</b><small>'+x.k+'</small></span>'+CH+'</a></li>').join(''):'<li class="none">Nothing for “'+esc(q.value.trim())+'”. Try NBFC, tax or IPO.</li>');
     res.hidden=false;q.setAttribute('aria-expanded','true');
     res.querySelectorAll('a').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();q.value='';close();q.blur();go(a.getAttribute('href'))}));
   };
