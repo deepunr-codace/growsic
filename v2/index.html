@@ -2924,6 +2924,625 @@ html body #plans .door .xbtn{--p-bg:var(--grad);--p-hbg:var(--grad-h);--p-tx:#ff
 
 @media (max-width:720px){footer{overflow:hidden}footer .wordmark{transform:none!important;margin-bottom:0!important;padding-bottom:22px!important}}
 @media (max-width:720px){html body footer .wordmark{margin-top:-6px!important;padding-top:0!important;padding-bottom:18px!important;font-size:24vw!important;line-height:1.05!important}footer .fin{margin-bottom:0!important}}
+
+/* =====================================================================
+   FACTS (modern): one panel, four columns split by hairlines, gradient figures
+   ===================================================================== */
+.fgrid2{gap:0!important;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px #E3E7EE}
+.fgrid2 .fact,.fgrid2 .fact+.fact{background:transparent!important;border-radius:0!important;padding:34px 32px 36px!important;border-left:1px solid #E3E7EE!important}
+.fgrid2 .fact:first-child{border-left:0!important}
+.fact b{font-size:clamp(2.8rem,4vw,3.8rem)!important;font-weight:600!important;letter-spacing:-.05em!important;line-height:1!important;background:linear-gradient(120deg,#1C2C5A 10%,#3A62C0 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important}
+.fact span{margin-top:16px!important;font-size:1rem;color:#1C2C5A}
+.fact p{margin-top:6px!important;color:#5B6578!important;max-width:28ch}
+@media (max-width:900px){.fgrid2{grid-template-columns:1fr 1fr!important}.fgrid2 .fact:nth-child(3){border-left:0!important}.fgrid2 .fact:nth-child(n+3){border-top:1px solid #E3E7EE!important}}
+@media (max-width:600px){.fgrid2 .fact,.fgrid2 .fact+.fact{padding:22px 18px 24px!important}.fact b{font-size:2.4rem!important}}
+
+/* =====================================================================
+   PLAN FINDER (modern): one framed panel; questions left, result right, no dead space
+   ===================================================================== */
+.finder{gap:0!important;padding:8px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px #E3E7EE;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}
+.finder .fq-side{background:transparent!important;border:0!important;border-radius:0!important;padding:36px 36px 34px!important}
+.finder .f-out{justify-content:flex-start!important;gap:0;border-radius:18px!important;padding:36px!important}
+.finder .f-out .f-k{display:inline-flex;align-self:flex-start;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:.76rem;font-weight:600;color:#fff;opacity:1!important}
+.finder .f-out b{margin-top:auto!important;padding-top:28px!important;font-size:clamp(2.6rem,4vw,3.6rem)!important;font-weight:600!important;letter-spacing:-.045em!important}
+.finder .f-out small{margin-top:12px!important;font-size:1rem!important;line-height:1.55;color:rgba(255,255,255,.8)!important}
+.finder .f-out .xbtn{margin-top:28px!important}
+@media (max-width:900px){.finder{grid-template-columns:1fr!important}.finder .fq-side{padding:26px 20px!important}.finder .f-out{padding:26px 22px!important;min-height:0}.finder .f-out b{margin-top:18px!important;padding-top:0!important}}
+
+/* =====================================================================
+   INDUSTRIES (modern): compact cards, no stray photos, gradient flood on hover
+   ===================================================================== */
+.itiles{gap:14px!important}
+.itile{min-height:0!important;padding:26px 26px 24px!important;border-radius:18px!important;background:#fff!important;border:0!important;box-shadow:inset 0 0 0 1px #E3E7EE;justify-content:flex-start!important;gap:10px!important;color:#1C2C5A;transition:background-color .45s ease,box-shadow .45s ease,color .35s ease!important}
+.itile img,.itile::after{display:none!important}
+.itile h3{max-width:none!important;font-size:1.12rem!important;font-weight:600!important;letter-spacing:-.02em!important;color:inherit}
+.itile p{max-width:none!important;font-size:.9rem!important;color:#5B6578!important;transition:color .35s ease!important}
+.itile::before{content:'';display:block;width:28px;height:2px;border-radius:2px;background:linear-gradient(90deg,#1C2C5A,#3A62C0);margin-bottom:8px;transition:width .5s cubic-bezier(.22,1,.36,1),background .4s}
+.itile:hover,.itile:focus-visible{background:linear-gradient(135deg,#1C2C5A 0%,#2E4B9B 100%)!important;box-shadow:none;color:#fff!important}
+.itile:hover p,.itile:focus-visible p{color:rgba(255,255,255,.8)!important}
+.itile:hover::before,.itile:focus-visible::before{width:48px;background:#fff}
+
+
+/* =====================================================================
+   CTA (varied): message + action left; three starting points as glass rows right
+   ===================================================================== */
+.cta-box.cx{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;align-items:center!important;gap:clamp(32px,5vw,80px)!important;padding:clamp(44px,5vw,72px)!important;border-radius:24px!important;overflow:hidden;position:relative;background:radial-gradient(60% 90% at 100% 0%,rgba(120,160,240,.28) 0%,rgba(120,160,240,0) 60%),linear-gradient(125deg,#1C2C5A 0%,#25397A 45%,#2E4B9B 80%,#3A62C0 100%)!important}
+.cta-box.cx::before{content:'';position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.10);box-shadow:0 0 0 60px rgba(255,255,255,.025),0 0 0 120px rgba(255,255,255,.02);pointer-events:none}
+.cx-main,.cx-side{position:relative;z-index:1}
+.cx-main h2{max-width:14ch!important;margin:0!important}
+.cx-main p{margin:20px 0 0!important;max-width:44ch;color:rgba(255,255,255,.78)!important}
+.cx-main .xbtn{margin-top:30px!important}
+.cx-k{display:inline-flex;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.76rem;font-weight:600;color:#fff}
+.cx-list{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.cx-list a{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;transition:background-color .45s ease,box-shadow .45s ease}
+.cx-list b{display:block;font-size:1.02rem;font-weight:600;letter-spacing:-.015em}
+.cx-list small{display:block;margin-top:3px;font-size:.86rem;color:rgba(255,255,255,.7)}
+.cx-list svg{flex-shrink:0;width:18px;height:18px;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.cx-list a:hover,.cx-list a:focus-visible{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.cx-list a:hover svg,.cx-list a:focus-visible svg{transform:translateX(4px)}
+.cx-list a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:1080px){.cta-box.cx{grid-template-columns:1fr!important;padding:36px 24px!important}.cx-main h2{max-width:none!important}}
+
+
+/* =====================================================================
+   CTA (card): gradient panel with an inset photograph that bleeds to the right edge
+   ===================================================================== */
+.cta-box.cx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:0!important;padding:0!important;min-height:440px}
+.cta-box.cx::before{left:-140px;right:auto;bottom:-200px;width:460px;height:460px}
+.cx-main{align-self:center;padding:clamp(44px,5vw,76px)}
+.cx-main h2{max-width:13ch!important}
+.cx-ph{position:relative;margin:12px 12px 12px 0;border-radius:18px;overflow:hidden;min-height:320px}
+.cx-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
+.cx-ph::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,44,90,.35) 0%,rgba(28,44,90,0) 40%)}
+.cta-box.cx:hover .cx-ph img{transform:scale(1.04)}
+@media (max-width:1080px){.cta-box.cx{grid-template-columns:1fr!important;min-height:0}.cx-main{padding:36px 24px 28px}.cx-ph{margin:0 10px 10px;min-height:220px;aspect-ratio:16/10}}
+
+
+/* =====================================================================
+   INDUSTRIES (index + preview): twelve sectors as a numbered index; the hovered or
+   focused sector opens in a gradient panel on the right. Phones keep the swipe carousel.
+   ===================================================================== */
+.ind-panel{display:none}
+@media (min-width:721px){
+  #itiles{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:0 28px!important;align-items:stretch}
+  #itiles .itile{flex-direction:row!important;align-items:center!important;gap:14px!important;min-height:0!important;padding:18px 14px!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;color:#1C2C5A!important;counter-increment:ind;position:relative}
+  #itiles{counter-reset:ind}
+  #itiles .itile::before{content:counter(ind,decimal-leading-zero)!important;width:auto!important;height:auto!important;margin:0!important;background:none!important;font-size:.78rem;font-weight:600;color:#9AA3B5;font-variant-numeric:tabular-nums;flex-shrink:0;width:22px!important}
+  #itiles .itile::after{content:''!important;display:block!important;position:absolute;left:14px;right:14px;bottom:0;height:1px;background:#E3E7EE;opacity:1!important;inset:auto 14px 0 14px}
+  #itiles .itile h3{font-size:1.05rem!important;font-weight:500!important;transition:color .3s ease}
+  #itiles .itile p{display:none!important}
+  #itiles .itile.on,#itiles .itile:hover,#itiles .itile:focus-visible{background:#fff!important;box-shadow:inset 0 0 0 1px #E3E7EE!important;color:#1C2C5A!important}
+  #itiles .itile.on::after,#itiles .itile:hover::after{opacity:0!important}
+  #itiles .itile.on h3{font-weight:600!important}
+  #itiles .itile.on::before{color:#34519A}
+  .ind-panel{display:flex;flex-direction:column;justify-content:flex-end;grid-column:3;grid-row:1 / span 6;position:relative;overflow:hidden;padding:36px;border-radius:22px;color:#fff;background:radial-gradient(70% 60% at 100% 0%,rgba(120,160,240,.3) 0%,rgba(120,160,240,0) 60%),linear-gradient(140deg,#1C2C5A 0%,#25397A 45%,#2E4B9B 80%,#3A62C0 100%)}
+  .ind-panel::before{content:'';position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,255,255,.1);box-shadow:0 0 0 46px rgba(255,255,255,.03),0 0 0 92px rgba(255,255,255,.02)}
+  .ind-panel>*{position:relative}
+  .ind-k{font-size:.8rem;font-weight:600;color:rgba(255,255,255,.65);font-variant-numeric:tabular-nums}
+  .ind-t{margin-top:14px;font-size:clamp(1.6rem,2.3vw,2.3rem);font-weight:600;line-height:1.12;letter-spacing:-.035em}
+  .ind-d{margin-top:14px;max-width:34ch;font-size:1rem;line-height:1.6;color:rgba(255,255,255,.8)}
+  .ind-go{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-weight:600;font-size:.95rem;color:#fff}
+  .ind-go svg{width:18px;height:18px;padding:8px;box-sizing:content-box;border-radius:50%;background:rgba(255,255,255,.14);transition:transform .5s cubic-bezier(.22,1,.36,1),background-color .4s}
+  .ind-go:hover svg{transform:translateX(4px);background:#fff;color:#1C2C5A}
+  .ind-t,.ind-d{transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+  .ind-panel.swap .ind-t,.ind-panel.swap .ind-d{opacity:0;transform:translateY(8px)}
+}
+
+
+/* suggested plan panel: photograph background with a navy wash for the copy */
+html body .finder .f-out{background:linear-gradient(180deg,rgba(24,38,82,.25) 0%,rgba(24,38,82,.55) 45%,rgba(22,34,74,.92) 100%),url('../assets/img/finder-bg.jpg') center/cover no-repeat!important}
+
+
+/* finder: no outer frame; photo panel without overlay */
+html body .finder .f-out{background:url('../assets/img/finder-bg.jpg') center/cover no-repeat!important;border-radius:20px!important}
+html body .finder .f-out b,html body .finder .f-out small,html body .finder .f-out .f-k{text-shadow:0 2px 16px rgba(10,18,44,.55)}
+html body .finder .f-out .f-k{background:rgba(255,255,255,.18)!important;backdrop-filter:blur(8px)}
+
+
+/* =====================================================================
+   FINDER (ref: Premium Advantage Plan Interface)
+   open layout, separate pill chips, navy selected, hairline between questions,
+   tall photo panel with a large plan name
+   ===================================================================== */
+html body .finder{padding:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;gap:clamp(32px,4.5vw,72px)!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important;align-items:stretch}
+html body .finder .fq-side{padding:8px 0 0!important}
+html body .finder .fq-side h3{font-size:clamp(2rem,3.4vw,3.2rem)!important;font-weight:500!important;letter-spacing:-.045em!important;line-height:1.05!important;color:#1C2C5A}
+html body .finder .fq-side>p{margin-top:12px!important;font-size:1.06rem!important;color:#4A5670}
+html body .finder .fq-row{margin:0!important;padding:22px 0!important;border-top:1px solid #E3E7EE!important}
+html body .finder .fq-row:first-of-type{margin-top:30px!important;border-top:0!important;padding-top:0!important}
+html body .finder .fq-row:last-of-type{padding-bottom:0!important}
+html body .finder .fq-row legend{float:left;width:100%;margin-bottom:14px!important;font-size:1.06rem!important;font-weight:600!important;color:#1C2C5A}
+html body .finder .fq-row legend span{display:none!important}
+html body .finder .fq-row legend+*{clear:both}
+html body .finder .seg{display:flex!important;flex-wrap:wrap;gap:12px!important;padding:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+html body .finder .seg span{padding:13px 24px!important;border-radius:999px!important;background:#EEF1F6!important;color:#2B3A63!important;font-weight:500!important;box-shadow:inset 0 0 0 1px transparent!important;transition:background .3s ease,color .3s ease,box-shadow .3s ease!important}
+html body .finder .seg label:hover span{background:#fff!important;color:#1C2C5A!important;box-shadow:inset 0 0 0 1.5px #1C2C5A!important}
+html body .finder .seg input:checked+span{background:#1C2C5A!important;color:#fff!important;font-weight:600!important;box-shadow:inset 0 0 0 1.5px #1C2C5A!important}
+html body .finder .f-out{justify-content:center!important;min-height:clamp(440px,38vw,560px);padding:clamp(32px,4vw,64px)!important;border-radius:28px!important}
+html body .finder .f-out .f-k{display:none!important}
+html body .finder .f-out b{margin-top:0!important;padding-top:0!important;font-size:clamp(3.2rem,6vw,5.6rem)!important;font-weight:500!important;letter-spacing:-.05em!important;line-height:1!important}
+html body .finder .f-out small{margin-top:20px!important;max-width:30ch!important;font-size:1.12rem!important;line-height:1.5!important;color:rgba(255,255,255,.92)!important}
+html body .finder .f-out .xbtn{margin-top:32px!important}
+@media (max-width:900px){
+  html body .finder{grid-template-columns:1fr!important;gap:32px!important}
+  html body .finder .fq-side{padding:0!important}
+  html body .finder .f-out{min-height:380px;padding:32px 24px!important;border-radius:22px!important}
+}
+@media (max-width:600px){
+  html body .finder .seg{gap:8px!important}
+  html body .finder .seg label{flex:0 1 auto}
+  html body .finder .seg span{padding:11px 18px!important;font-size:.9rem!important}
+}
+
+/* =====================================================================
+   FINDER — questions sit on a white sheet, paired with the photo panel
+   same height and radius as the photo; numbered gutter gives each question a column
+   ===================================================================== */
+html body .finder{gap:clamp(16px,1.6vw,24px)!important;align-items:stretch}
+html body .finder .fq-side{display:flex;flex-direction:column;padding:clamp(32px,3.6vw,56px)!important;border-radius:28px!important;background:#fff!important;border:1px solid #E3E7EE!important}
+html body .finder .fq-side h3{font-size:clamp(1.9rem,2.8vw,2.7rem)!important}
+html body .finder .fq-row{position:relative;padding:24px 0 24px 64px!important;border-top:1px solid #EDF0F5!important}
+html body .finder .fq-row:first-of-type{margin-top:auto!important;padding-top:24px!important;border-top:1px solid #EDF0F5!important}
+html body .finder .fq-side>p{margin-bottom:32px!important}
+html body .finder .fq-row:last-of-type{padding-bottom:0!important}
+html body .finder .fq-row legend span{display:block!important;position:absolute;left:0;top:auto;width:auto!important;height:auto!important;margin-top:-2px;background:none!important;color:#34519A!important;font-size:1.5rem!important;font-weight:400!important;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;opacity:.55}
+html body .finder .fq-row legend span::before{content:'0'}
+html body .finder .fq-row legend span::after{content:none!important}
+html body .finder .seg span{background:#F1F4F9!important}
+html body .finder .seg label:hover span{background:#fff!important}
+html body .finder .seg input:checked+span{background:#1C2C5A!important}
+@media (max-width:900px){
+  html body .finder{gap:16px!important}
+  html body .finder .fq-side{padding:28px 22px!important;border-radius:22px!important}
+  html body .finder .fq-side>p{margin-bottom:20px!important}
+  html body .finder .fq-row{padding:20px 0 20px 40px!important}
+  html body .finder .fq-row:first-of-type{padding-top:20px!important}
+  html body .finder .fq-row legend span{font-size:1.15rem!important;margin-top:0}
+}
+
+@media (min-width:901px){
+html body .finder{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important}
+html body .finder .fq-side{padding:clamp(32px,3vw,48px)!important}
+html body .finder .fq-row{padding-left:56px!important}
+html body .finder .seg{gap:10px!important}
+html body .finder .seg span{padding:12px 20px!important}
+}
+
+@media (max-width:900px){
+html body .finder .fq-row{padding-left:0!important}
+html body .finder .fq-row legend span{position:static!important;display:inline-block!important;margin:0 10px 0 0!important;font-size:1rem!important;vertical-align:baseline}
+}
+
+/* =====================================================================
+   CTA (v5) — no image. Headline on the left, the ask on the right,
+   real service topics as quick routes into the conversation.
+   ===================================================================== */
+html body .cta-box.cy{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;gap:clamp(40px,6vw,112px)!important;align-items:end!important;padding:clamp(48px,6vw,96px)!important;border-radius:28px!important;overflow:hidden;position:relative;background:linear-gradient(125deg,#1C2C5A 0%,#25397A 45%,#2E4B9B 78%,#3A62C0 100%)!important;color:#fff;min-height:0!important}
+html body .cta-box.cy::before,html body .cta-box.cy::after{content:none!important}
+.cy-head h2{margin:0!important;max-width:12ch!important;font-size:clamp(2.6rem,5.2vw,5rem)!important;font-weight:500!important;line-height:1.02!important;letter-spacing:-.05em!important;color:#fff!important}
+.cy-side{padding-left:clamp(0px,3vw,48px);border-left:1px solid rgba(255,255,255,.16)}
+.cy-side>p{margin:0!important;max-width:42ch;font-size:1.08rem!important;line-height:1.6!important;color:rgba(255,255,255,.8)!important}
+.cy-side .xbtn{margin-top:28px!important}
+.cy-topics{margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.cy-l{display:block;font-size:.84rem;font-weight:500;color:rgba(255,255,255,.6)}
+.cy-topics ul{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.cy-topics a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:.9rem;font-weight:500;transition:background-color .35s ease,color .35s ease}
+.cy-topics svg{width:14px;height:14px;opacity:.7;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .35s ease}
+.cy-topics a:hover,.cy-topics a:focus-visible{background:#fff;color:#1C2C5A}
+.cy-topics a:hover svg,.cy-topics a:focus-visible svg{transform:translate(2px,-2px);opacity:1}
+.cy-topics a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:1080px){
+  html body .cta-box.cy{grid-template-columns:1fr!important;gap:28px!important;padding:40px 24px!important;border-radius:22px!important}
+  .cy-side{padding-left:0;border-left:0}
+  .cy-head h2{max-width:14ch!important}
+}
+
+/* CTA: same gap above (from insights) and below (to the footer) */
+html body section#contact.cta{padding-bottom:var(--cta-gap)!important;padding-top:var(--cta-gap)!important;margin:0!important;--cta-gap:clamp(56px,7.2vw,104px)}
+html body .cta-box.cy{align-items:start!important}
+
+
+/* CTA: headline + topics on the left, the ask on the right */
+html body .cta-box.cy{align-items:stretch!important}
+.cy-head{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.cy-head .cy-topics{margin-top:0;padding-top:0;border-top:0}
+.cy-side{display:flex;flex-direction:column;justify-content:flex-start}
+@media (max-width:1080px){.cy-head{display:contents}.cy-head h2{order:0}.cy-side{order:1}.cy-head .cy-topics{order:2;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}}
+
+.cy-side .xbtn{align-self:flex-start}
+
+
+/* arrow keeps its icon colour on hover (an old rule painted it the disc colour) */
+html body .btn-p:hover::after,html body .xbtn:hover::after,html body .pill:hover::after,html body .gd-cta:hover::after,html body .gh-cta:hover::after,html body .nf button:hover::after,html body .btn-p:focus-visible::after,html body .xbtn:focus-visible::after,html body .pill:focus-visible::after,html body .gd-cta:focus-visible::after,html body .gh-cta:focus-visible::after,html body .nf button:focus-visible::after{background-color:var(--p-ic,#fff)!important}
+
+
+/* =====================================================================
+   CTA topics (v6) — a ruled strip across the card, not pills.
+   Five equal columns on the grid; hairline brightens and arrow moves on hover.
+   ===================================================================== */
+html body .cta-box.cy{align-items:start!important;row-gap:clamp(48px,5vw,72px)!important}
+.cy-head{display:block!important}
+.cy-side{padding-top:6px}
+html body .cta-box.cy .cy-topics{grid-column:1/-1;margin:0!important;padding:0!important;border:0!important}
+html body .cta-box.cy .cy-l{margin:0 0 16px!important;font-size:.84rem!important;font-weight:500!important;letter-spacing:0!important;color:rgba(255,255,255,.6)!important}
+html body .cta-box.cy .cy-topics ul{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(16px,2vw,28px)!important;margin:0!important}
+html body .cta-box.cy .cy-topics a{position:relative;display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 4px!important;border-radius:0!important;background:none!important;color:rgba(255,255,255,.86)!important;font-size:1rem!important;font-weight:500!important;letter-spacing:-.01em;transition:color .35s ease!important}
+html body .cta-box.cy .cy-topics a::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.22);transition:background-color .35s ease}
+html body .cta-box.cy .cy-topics svg{width:16px!important;height:16px!important;opacity:.6;flex-shrink:0}
+html body .cta-box.cy .cy-topics a:hover,html body .cta-box.cy .cy-topics a:focus-visible{color:#fff!important;background:none!important}
+html body .cta-box.cy .cy-topics a:hover::before,html body .cta-box.cy .cy-topics a:focus-visible::before{background:#fff}
+html body .cta-box.cy .cy-topics a:hover svg,html body .cta-box.cy .cy-topics a:focus-visible svg{opacity:1;transform:translate(3px,-3px)!important}
+@media (max-width:1080px){
+  .cy-head{display:block!important}
+  html body .cta-box.cy{row-gap:28px!important}
+  html body .cta-box.cy .cy-topics{order:3;padding-top:8px!important}
+  html body .cta-box.cy .cy-topics ul{grid-template-columns:1fr}
+  html body .cta-box.cy .cy-topics a{padding:16px 0!important}
+  html body .cta-box.cy .cy-topics li:last-child a{padding-bottom:0!important}
+}
+
+/* =====================================================================
+   CTA (v7) — dark navy banner, text left, artwork bleeding in from the right
+   artwork: ../assets/img/cta-art.jpg (left part of the image is plain navy)
+   ===================================================================== */
+html body .cta-box.cz{display:block!important;position:relative;overflow:hidden;min-height:clamp(420px,34vw,520px);padding:0!important;border-radius:28px!important;background:#15224A!important;color:#fff;isolation:isolate}
+html body .cta-box.cz::before,html body .cta-box.cz::after{content:none!important}
+.cz-art{position:absolute;inset:0;z-index:-1;background:url('../assets/img/cta-art.jpg') right center/cover no-repeat,radial-gradient(60% 90% at 85% 50%,rgba(70,110,210,.45) 0%,rgba(70,110,210,0) 70%)}
+.cz-art::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#15224A 0%,rgba(21,34,74,.92) 30%,rgba(21,34,74,.35) 55%,rgba(21,34,74,0) 72%)}
+.cz-main{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:inherit;max-width:620px;padding:clamp(44px,5.5vw,88px)}
+.cz-main h2{margin:0!important;max-width:13ch!important;font-size:clamp(2.4rem,4.4vw,4.2rem)!important;font-weight:500!important;line-height:1.04!important;letter-spacing:-.045em!important;color:#fff!important}
+.cz-main p{margin:22px 0 0!important;max-width:44ch;font-size:1.06rem!important;line-height:1.6!important;color:rgba(255,255,255,.76)!important}
+.cz-main .xbtn{margin-top:34px!important}
+@media (max-width:900px){
+  html body .cta-box.cz{min-height:0;border-radius:22px!important}
+  .cz-art{background-position:70% 100%,center;background-size:auto 70%,auto;background-repeat:no-repeat}
+  .cz-art::after{background:linear-gradient(180deg,#15224A 0%,rgba(21,34,74,.9) 45%,rgba(21,34,74,.25) 100%)}
+  .cz-main{padding:40px 24px 200px}
+}
+
+/* CTA slim: two-line headline, shorter banner */
+html body .cta-box.cz{min-height:clamp(300px,24vw,360px)}
+.cz-main{max-width:760px;padding:clamp(36px,4vw,60px) clamp(36px,5vw,80px)}
+.cz-main h2{max-width:20ch!important;font-size:clamp(2rem,3.3vw,3.2rem)!important;line-height:1.06!important}
+.cz-main p{margin-top:16px!important;max-width:52ch}
+.cz-main .xbtn{margin-top:26px!important}
+@media (max-width:900px){.cz-main{padding:36px 24px 180px}.cz-main h2{max-width:14ch!important}}
+
+
+
+/* CTA background photo: twilight office (navy sky on the left holds the text) */
+html body .cta-box.cz{background:#1E2A66!important}
+.cz-art{background:url('../assets/img/cta-art.jpg?v=1') right center/cover no-repeat!important}
+.cz-art::after{background:linear-gradient(90deg,rgba(24,32,84,.55) 0%,rgba(24,32,84,.25) 35%,rgba(24,32,84,0) 55%)!important}
+@media (max-width:900px){
+  .cz-art{background-position:78% 100%!important;background-size:auto 62%!important}
+  .cz-art::after{background:linear-gradient(180deg,#1E2A66 0%,#1E2A66 38%,rgba(30,42,102,.5) 60%,rgba(30,42,102,0) 80%)!important}
+}
+
+
+@media (max-width:900px){
+  .cz-main{padding-bottom:250px!important}
+  .cz-art{background-size:auto 260px!important;background-position:80% 100%!important}
+  .cz-art::after{background:linear-gradient(180deg,#1E2A66 0%,#1E2A66 calc(100% - 270px),rgba(30,42,102,0) calc(100% - 200px))!important}
+}
+
+
+/* CTA: zoom the photo so the building comes in toward the text (less empty sky) */
+@media (min-width:901px){
+  .cz-art{background-size:auto 132%!important;background-position:right 62%!important}
+  .cz-art::after{background:linear-gradient(90deg,rgba(24,32,84,.7) 0%,rgba(24,32,84,.35) 38%,rgba(24,32,84,0) 58%)!important}
+}
+
+
+/* CTA: photo anchored bottom-right at full banner height; its sky melts into the banner colour */
+@media (min-width:901px){
+  html body .cta-box.cz{background:linear-gradient(180deg,#101E4E 0%,#172560 45%,#182863 60%,#132153 100%)!important}
+  .cz-art{left:auto!important;width:min(100%,calc(var(--czh,389px) * 3));background:url('../assets/img/cta-art.jpg?v=1') right bottom/auto 100% no-repeat!important;-webkit-mask:linear-gradient(90deg,transparent 0%,#000 18%);mask:linear-gradient(90deg,transparent 0%,#000 18%)}
+  .cz-art::after{background:linear-gradient(90deg,rgba(20,32,90,.55) 0%,rgba(20,32,90,0) 40%)!important}
+}
+@media (min-width:901px) and (max-width:1199px){.cz-main{max-width:520px}.cz-main p{max-width:40ch}}
+
+
+/* =====================================================================
+   CLIENTS & CREDENTIALS — ruled logo wall + four credentials
+   ===================================================================== */
+.trust{padding-top:var(--sec);padding-bottom:var(--sec)}
+.tr-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,96px);align-items:end}
+.tr-head h2{margin:0;max-width:16ch}
+.tr-head p{margin:0;max-width:44ch;font-size:1.06rem;line-height:1.6;color:#4A5670}
+.tr-logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:clamp(40px,5vw,64px) 0 0;padding:0;list-style:none;border-top:1px solid #DCE1EA;border-left:1px solid #DCE1EA}
+.tl{display:grid;place-items:center;height:clamp(96px,9vw,128px);border-right:1px solid #DCE1EA;border-bottom:1px solid #DCE1EA;color:#8A94AA;transition:background-color .45s ease,color .45s ease}
+.tl:hover{background:#fff;color:#1C2C5A}
+.tl-m{display:inline-flex;align-items:center;gap:8px;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.tl:hover .tl-m{transform:scale(1.04)}
+.tl-m svg{width:26px;height:26px;flex-shrink:0}
+.tl-m b{font-size:1.18rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+.tl-b b,.tl-f b{font-size:.98rem;font-weight:700;letter-spacing:.14em}
+.tl-c b{font-weight:500;letter-spacing:-.02em}
+.tl-d b{font-style:italic;font-weight:600}
+.tl-e b{font-weight:800;letter-spacing:-.06em}
+.tl-g b{font-weight:400;letter-spacing:.02em}
+.tl-h b{font-weight:600;letter-spacing:-.03em}
+.tl-c svg,.tl-g svg{width:22px;height:22px}
+@media (max-width:1080px){
+  .tr-head{grid-template-columns:1fr;gap:16px}
+  .tr-logos{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (max-width:760px){.tr-logos{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:600px){
+  .tr-logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tl{height:84px}.tl-m svg{width:20px;height:20px}.tl-m b{font-size:.98rem}.tl-b b,.tl-f b{font-size:.82rem}
+}
+
+html body .trust{text-align:left!important}
+html body .trust .tr-head h2{max-width:16ch!important;white-space:normal!important}
+
+html body .trust .tr-head h2{max-width:20ch!important}
+
+/* =====================================================================
+   CLIENTS (v2) — colourful dummy marks on white tiles, two slow rows
+   moving in opposite directions; credentials on a navy panel
+   ===================================================================== */
+.tr-marquee{display:grid;gap:14px;margin-top:clamp(40px,5vw,64px);-webkit-mask:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
+.tm-row{overflow:hidden}
+.tm-track{display:flex;gap:14px;width:max-content;margin:0;padding:0;list-style:none;animation:tm-l 48s linear infinite}
+.tm-r .tm-track{animation-name:tm-r}
+.tr-marquee:hover .tm-track{animation-play-state:paused}
+@keyframes tm-l{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tm-r{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.tm-track{animation:none}}
+html body .trust .tl{display:grid;place-items:center;width:clamp(200px,18vw,260px);height:clamp(92px,8vw,112px);border:0!important;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px #E6EAF1;color:#1F2A44;transition:box-shadow .45s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+html body .trust .tl:hover{background:#fff;color:#1F2A44;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lc) 45%,#fff);transform:translateY(-3px)}
+.trust .tl-m svg{color:var(--lc);width:28px;height:28px}
+.trust .tl-m b{color:#1F2A44}
+.trust .tl-b b,.trust .tl-f b{color:var(--lc)}
+.trust .tl-d b{color:#2B2F3A}
+/* credentials panel */
+@media (max-width:600px){
+  html body .trust .tl{width:168px;height:80px;border-radius:14px}
+  .trust .tl-m svg{width:20px;height:20px}
+}
+
+/* insights: cards a step darker than the section */
+html body #insights .acard.ap{background:rgba(14,22,56,.42)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+html body #insights .acard.ap:hover{background:rgba(14,22,56,.55)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important}
+
+
+/* clients head: same as other section heads — heading left, intro flush to the right edge */
+html body .trust .tr-head{grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+html body .trust .tr-head p{justify-self:end;max-width:46ch;font-size:inherit;color:var(--slate)}
+@media (max-width:1080px){html body .trust .tr-head{grid-template-columns:1fr;gap:12px}html body .trust .tr-head p{justify-self:start}}
+
+
+/* insights hover: calm and standard — no lift, no shadow, no colour flip.
+   Photo eases in slowly, the hairline brightens, the arrow nudges. */
+html body #insights .acard.ap{transition:background-color .5s ease,box-shadow .5s ease!important;transform:none!important}
+html body #insights .acard.ap:hover{transform:none!important;background:rgba(14,22,56,.42)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)!important}
+html body #insights .acard.ap .ap-ph img.abg{transition:transform 1.4s cubic-bezier(.22,1,.36,1)!important}
+html body #insights .acard.ap:hover .ap-ph img.abg{transform:scale(1.035)}
+html body #insights .ap-more svg{background:transparent!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:currentColor!important;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease!important}
+html body #insights .acard.ap:hover .ap-more svg{transform:translateX(3px)!important;background:transparent!important;color:currentColor!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+
+
+/* insights: "All insights" uses the site pill button; "Read the note" is a small outlined button */
+html body .ins-ctl .ins-all{margin-right:10px}
+html body #insights .ap-more{display:inline-flex!important;align-items:center;gap:10px;height:42px;margin-top:22px!important;padding:0 8px 0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:#fff!important;font-size:.88rem!important;font-weight:600;transition:background-color .35s ease,color .35s ease,box-shadow .35s ease!important}
+html body #insights .ap-more svg{width:14px!important;height:14px!important;padding:6px!important;border-radius:50%;background:rgba(255,255,255,.14)!important;box-shadow:none!important;color:#fff!important;transform:none!important;transition:transform .45s cubic-bezier(.22,1,.36,1),background-color .35s ease,color .35s ease!important}
+html body #insights .acard.ap:hover .ap-more{background:#fff;color:#1C2C5A!important;box-shadow:inset 0 0 0 1px #fff}
+html body #insights .acard.ap:hover .ap-more svg{background:#1C2C5A!important;color:#fff!important;box-shadow:none!important;transform:rotate(-45deg)!important}
+html body #insights .ap-more{align-self:flex-start!important;width:auto!important;margin-left:14px!important}
+html body #insights .acard.ap,html body #insights .acard.ap:hover{box-shadow:none!important;border:0!important;outline:0}
+html body #insights .acard.ap:focus-visible{outline:2px solid #fff!important;outline-offset:4px}
+
+/* =====================================================================
+   FINDER (v4) — titles with an inline step number; options as equal tiles
+   with a radio mark (selected: navy edge + filled mark)
+   ===================================================================== */
+html body .finder .fq-row{padding:26px 0!important}
+html body .finder .fq-row:first-of-type{padding-top:26px!important}
+html body .finder .fq-row:last-of-type{padding-bottom:0!important}
+html body .finder .fq-row legend{display:flex!important;align-items:center;gap:14px!important;margin-bottom:16px!important;font-size:1.125rem!important;font-weight:600!important;letter-spacing:-.02em!important;color:#1C2C5A!important}
+html body .finder .fq-row legend span{position:static!important;display:inline-flex!important;align-items:center;gap:14px;margin:0!important;padding:0!important;opacity:1!important;font-size:.95rem!important;font-weight:600!important;letter-spacing:0!important;color:#34519A!important;line-height:1!important}
+html body .finder .fq-row legend span::after{content:''!important;display:block;width:1px;height:16px;background:#D3D9E4}
+html body .finder .seg{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important}
+html body .finder .seg label{display:block;min-width:0}
+html body .finder .seg span{position:relative;display:flex!important;align-items:center;gap:12px;height:100%;min-height:54px;padding:12px 16px!important;border-radius:12px!important;background:#fff!important;box-shadow:inset 0 0 0 1px #DCE1EA!important;color:#2B3A63!important;font-size:.93rem!important;font-weight:500!important;line-height:1.3;text-align:left;transition:box-shadow .3s ease,background-color .3s ease,color .3s ease!important}
+html body .finder .seg span::before{content:'';flex-shrink:0;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B4BDCF;background:#fff;transition:box-shadow .3s ease,background-color .3s ease}
+html body .finder .seg label:hover span{background:#fff!important;color:#1C2C5A!important;box-shadow:inset 0 0 0 1px #9AA6BE!important}
+html body .finder .seg input:checked+span{background:#F5F7FC!important;color:#1C2C5A!important;font-weight:600!important;box-shadow:inset 0 0 0 1.5px #1C2C5A!important}
+html body .finder .seg input:checked+span::before{background:#1C2C5A;box-shadow:inset 0 0 0 4.5px #fff,0 0 0 1.5px #1C2C5A}
+html body .finder .seg input:focus-visible+span{outline:2px solid #34519A!important;outline-offset:2px!important}
+@media (max-width:900px){
+  html body .finder .fq-row{padding:22px 0!important}
+  html body .finder .fq-row legend{font-size:1.05rem!important}
+  html body .finder .seg{grid-template-columns:1fr}
+  html body .finder .seg span{min-height:50px}
+}
+
+html body .finder .fq-row legend span{gap:0!important}
+html body .finder .fq-row legend span::after{margin-left:14px}
+
+/* industries panel: twilight facade photo (navy sky on the left holds the text) */
+@media (min-width:721px){
+  html body .ind-panel{background:linear-gradient(90deg,rgba(10,24,74,.55) 0%,rgba(10,24,74,.2) 45%,rgba(10,24,74,0) 65%),url('../assets/img/ind-panel-bg.jpg?v=1') right bottom/cover no-repeat #0B1B55!important}
+  html body .ind-panel::before{content:none!important;display:none!important}
+}
+
+
+/* industries panel: keep text on the sky, off the building */
+@media (min-width:721px){html body .ind-panel .ind-t{max-width:11ch}html body .ind-panel .ind-d{max-width:25ch}
+html body .ind-panel{background:linear-gradient(90deg,rgba(10,24,74,.75) 0%,rgba(10,24,74,.45) 40%,rgba(10,24,74,0) 62%),url('../assets/img/ind-panel-bg.jpg?v=1') right bottom/cover no-repeat #0B1B55!important}}
+
+@media (min-width:721px){html body .ind-panel .ind-t{max-width:13ch}html body .ind-panel .ind-d{max-width:22ch}
+html body .ind-panel{background-size:auto,auto 112%!important;background-position:0 0,82% 100%!important}}
+
+/* =====================================================================
+   FINDER (v5) — soft filled tiles, no outlines or rules.
+   Selected: brand gradient, white text, white check disc. Smooth easing.
+   ===================================================================== */
+html body .finder .fq-row,html body .finder .fq-row:first-of-type{border-top:0!important;padding:0!important;margin-top:30px!important}
+html body .finder .fq-side>p{margin-bottom:6px!important}
+html body .finder .fq-row legend{gap:12px!important;margin-bottom:14px!important}
+html body .finder .fq-row legend span{display:inline-grid!important;place-items:center;width:28px!important;height:28px!important;border-radius:50%!important;background:#EDF1F8!important;color:#34519A!important;font-size:.74rem!important;font-weight:700!important;opacity:1!important}
+html body .finder .fq-row legend span::after{content:none!important;display:none!important}
+html body .finder .seg{gap:10px!important}
+html body .finder .seg span{min-height:58px;padding:14px 18px!important;border-radius:14px!important;background:#F3F5FA!important;box-shadow:none!important;color:#3A4767!important;font-weight:500!important;background-image:none!important;transition:background-color .45s cubic-bezier(.22,1,.36,1),color .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)!important}
+html body .finder .seg span::before{width:20px;height:20px;background:#fff;box-shadow:inset 0 0 0 1.5px #C9D0DE;-webkit-mask:none;transition:background-color .45s ease,box-shadow .45s ease}
+html body .finder .seg span::after{content:'';position:absolute;left:23px;top:50%;width:12px;height:12px;margin-top:-6px;background:#1C2C5A;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transform:scale(.4);transition:opacity .35s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+html body .finder .seg label:hover span{background:#E9EDF6!important;color:#1C2C5A!important;box-shadow:none!important}
+html body .finder .seg label:active span{transform:scale(.98)}
+html body .finder .seg input:checked+span{background:#1C2C5A!important;background-image:linear-gradient(125deg,#1C2C5A 0%,#25397A 55%,#2E4B9B 100%)!important;color:#fff!important;font-weight:600!important;box-shadow:none!important}
+html body .finder .seg input:checked+span::before{background:#fff;box-shadow:none}
+html body .finder .seg input:checked+span::after{opacity:1;transform:scale(1)}
+html body .finder .seg input:focus-visible+span{outline:2px solid #34519A!important;outline-offset:3px!important}
+@media (max-width:900px){html body .finder .fq-row,html body .finder .fq-row:first-of-type{margin-top:24px!important}html body .finder .seg span{min-height:52px}}
+
+html body .finder .fq-row legend span{display:inline-flex!important;justify-content:center;align-items:center;white-space:nowrap!important;letter-spacing:0!important;flex-shrink:0}
+html body .finder .fq-row legend span::before{display:inline!important;position:static!important;width:auto!important;height:auto!important;background:none!important}
+html body .finder .fq-row legend span{line-height:28px!important;padding:0!important;text-align:center}
+html body .finder .fq-row legend span::before{line-height:inherit!important;margin:0!important}
+
+/* =====================================================================
+   FINDER (v6) — polish: gradient step chips, refined radio, sliding arrow
+   ===================================================================== */
+html body .finder .fq-row legend span{background:linear-gradient(135deg,#1C2C5A 0%,#2E4B9B 100%)!important;color:#fff!important;box-shadow:0 4px 10px -4px rgba(28,44,90,.5)}
+html body .finder .seg label{position:relative}
+html body .finder .seg span{padding-right:44px!important;background:#F4F6FA!important;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(28,44,90,.04)!important}
+html body .finder .seg span::before{width:20px;height:20px;background:#fff;box-shadow:inset 0 0 0 1.5px #C6CEDD,0 1px 2px rgba(28,44,90,.12);transition:box-shadow .45s cubic-bezier(.22,1,.36,1),background-color .45s ease!important}
+/* faint dot preview on hover, check on select (same ::after) */
+html body .finder .seg span::after{left:22px!important;width:12px!important;height:12px!important;margin-top:-6px!important;background:#34519A!important}
+html body .finder .seg label:hover span::after{opacity:.22;transform:scale(.7)}
+html body .finder .seg label:hover span::before{box-shadow:inset 0 0 0 1.5px #34519A,0 1px 2px rgba(28,44,90,.12)}
+html body .finder .seg label:hover span{background:#ECF0F7!important}
+/* arrow on the right: slides in on hover, stays on the chosen tile */
+html body .finder .seg label::after{content:'';position:absolute;right:18px;top:50%;width:16px;height:16px;margin-top:-8px;background:#34519A;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transform:translateX(-8px);transition:opacity .4s ease,transform .5s cubic-bezier(.22,1,.36,1),background-color .4s ease;pointer-events:none}
+html body .finder .seg label:hover::after{opacity:.7;transform:none}
+html body .finder .seg label:has(input:checked)::after{opacity:1;transform:none;background:#fff}
+/* selected */
+html body .finder .seg input:checked+span{box-shadow:0 12px 24px -14px rgba(28,44,90,.7),inset 0 1px 0 rgba(255,255,255,.12)!important}
+html body .finder .seg input:checked+span::before{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.16)}
+html body .finder .seg input:checked+span::after{background:#1C2C5A!important;opacity:1;transform:scale(1)}
+@media (hover:none){html body .finder .seg label:hover::after{opacity:0}html body .finder .seg label:has(input:checked)::after{opacity:1}}
+
+
+/* =====================================================================
+   INDUSTRIES (v7) — icon list + gradient active pill + photo panel
+   ===================================================================== */
+.ii,.iarr{display:none}
+@media (min-width:721px){
+  #itiles{gap:0 32px!important}
+  html body #itiles .itile{gap:16px!important;padding:12px 14px!important;border-radius:14px!important;background:transparent!important;box-shadow:none!important;transition:background-color .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,color .35s ease!important}
+  html body #itiles .itile::before{display:none!important;content:none!important}
+  html body #itiles .itile::after{left:14px!important;right:14px!important;background:#E3E7EE!important}
+  .ii{display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(28,44,90,.08),inset 0 0 0 1px #E8ECF3;color:#34519A;transition:background-color .45s ease,color .45s ease,box-shadow .45s ease}
+  .ii svg{width:20px;height:20px}
+  html body #itiles .itile h3{flex:1;font-size:1.02rem!important;font-weight:600!important;color:#1C2C5A;letter-spacing:-.015em!important}
+  .iarr{display:block;flex-shrink:0;width:18px;height:18px;color:#fff;opacity:0;transform:translateX(-8px);transition:opacity .4s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+  .iarr svg{width:18px;height:18px;display:block}
+  html body #itiles .itile:hover{background:#fff!important;box-shadow:0 1px 2px rgba(28,44,90,.06)!important}
+  html body #itiles .itile:hover::after{opacity:0!important}
+  html body #itiles .itile.on{background:linear-gradient(110deg,#1C2C5A 0%,#25397A 45%,#2E4B9B 100%)!important;box-shadow:0 14px 28px -16px rgba(28,44,90,.75)!important}
+  html body #itiles .itile.on::after{opacity:0!important}
+  html body #itiles .itile.on h3{color:#fff!important}
+  html body #itiles .itile.on .ii{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#fff}
+  html body #itiles .itile.on .iarr{opacity:1;transform:none}
+  html body #itiles .itile:focus-visible{outline:2px solid #34519A;outline-offset:2px}
+  /* panel */
+  html body .ind-panel{justify-content:center!important;padding:clamp(32px,3vw,44px)!important;border-radius:24px!important}
+  html body .ind-panel .ind-k{font-size:.92rem;font-weight:600;color:rgba(255,255,255,.85)}
+  html body .ind-panel .ind-t{font-size:clamp(1.8rem,2.6vw,2.6rem)!important;font-weight:600!important;letter-spacing:-.04em!important;line-height:1.08!important}
+  html body .ind-go{gap:12px!important;margin-top:28px!important;padding:14px 22px!important;border-radius:999px;background:#fff;color:#1C2C5A!important;box-shadow:0 12px 26px -14px rgba(0,0,0,.55);transition:background-color .35s ease,box-shadow .35s ease}
+  html body .ind-go svg{width:18px!important;height:18px!important;padding:0!important;background:none!important;color:#1C2C5A!important;transition:transform .5s cubic-bezier(.22,1,.36,1)!important}
+  html body .ind-go:hover{background:#EEF2FA}
+  html body .ind-go:hover svg{transform:translateX(4px)!important;background:none!important}
+}
+@media (min-width:721px){html body #itiles .itile,html body #itiles .itile.on,html body #itiles .itile:hover{margin:0!important;transform:none!important;width:auto!important}
+html body .ind-go{align-self:flex-start!important;width:auto!important}}
+@media (min-width:721px){
+html body #itiles .itile{padding:16px 14px!important}
+html body #itiles .itile::after{left:0!important;right:0!important;inset:auto 0 0 0!important}
+html body .ind-panel .ind-k{display:none!important}
+html body .ind-panel .ind-t{margin-top:0!important;font-size:clamp(2rem,2.9vw,2.9rem)!important}
+html body .ind-panel .ind-d{margin-top:16px!important;font-size:1.06rem!important}
+html body .ind-panel{padding:clamp(36px,3.4vw,52px)!important}}
+
+@media (min-width:721px){
+html body .ind-panel{background:linear-gradient(90deg,rgba(12,24,78,.92) 0%,rgba(12,24,78,.78) 38%,rgba(12,24,78,.25) 62%,rgba(12,24,78,0) 78%),url('../assets/img/ind-panel-bg.jpg?v=1') 82% 100%/auto 112% no-repeat #0B1B55!important}
+html body .ind-panel .ind-t{max-width:12ch}html body .ind-panel .ind-d{max-width:24ch}}
+
+/* =====================================================================
+   INSIGHTS (white cards) — white sheet on the navy band.
+   Inset photo, slate meta, navy title, outlined navy pill that fills on hover.
+   ===================================================================== */
+html body #insights .acard.ap,html body #insights .acard.ap:hover{background:#fff!important;box-shadow:0 1px 0 rgba(255,255,255,.4) inset!important;padding:10px 10px 26px!important;border-radius:22px!important}
+html body #insights .acard.ap .ap-ph{border-radius:14px!important;overflow:hidden}
+html body #insights .ap-meta b{color:#34519A!important;font-weight:600}
+html body #insights .ap-meta i{color:#8A94AA!important}
+html body #insights .ap-meta b::after{background:#C4CBD9!important}
+html body #insights .acard.ap h3{color:#1C2C5A!important}
+html body #insights .ap-meta,html body #insights .acard.ap h3,html body #insights .ap-more{margin-left:14px!important;margin-right:14px}
+html body #insights .ap-more{box-shadow:inset 0 0 0 1px #CBD2E0!important;color:#1C2C5A!important;background:transparent}
+html body #insights .ap-more svg{background:#EEF2FA!important;color:#1C2C5A!important}
+html body #insights .acard.ap:hover .ap-more{background:#1C2C5A!important;color:#fff!important;box-shadow:inset 0 0 0 1px #1C2C5A!important}
+html body #insights .acard.ap:hover .ap-more svg{background:#fff!important;color:#1C2C5A!important}
+html body #insights .acard.ap:focus-visible{outline:2px solid #fff!important;outline-offset:4px}
+
+@media (min-width:721px){
+html body .ind-panel{background-size:auto,auto 100%!important;background-position:0 0,100% 100%!important}
+html body .ind-panel .ind-t{font-size:clamp(1.8rem,2.5vw,2.5rem)!important;max-width:11ch}}
+html body #insights .ap-meta,html body #insights .acard.ap h3,html body #insights .ap-more{margin-left:8px!important;margin-right:8px}
+
+/* =====================================================================
+   SMOOTH STATES — gradients can't transition, so the gradient sits
+   underneath and a solid layer fades over it. Text, icons and fills
+   share one duration and easing. No shadows.
+   ===================================================================== */
+/* finder tiles: gradient always painted; an inset colour layer hides it until selected */
+html body .finder .seg span{background:linear-gradient(125deg,#1C2C5A 0%,#25397A 55%,#2E4B9B 100%)!important;box-shadow:inset 0 0 0 200px rgba(244,246,250,1)!important;transition:box-shadow .5s cubic-bezier(.22,1,.36,1),color .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)!important}
+html body .finder .seg label:hover span{background:linear-gradient(125deg,#1C2C5A 0%,#25397A 55%,#2E4B9B 100%)!important;box-shadow:inset 0 0 0 200px rgba(234,238,246,1)!important}
+html body .finder .seg input:checked+span,html body .finder .seg label:hover input:checked+span{background:linear-gradient(125deg,#1C2C5A 0%,#25397A 55%,#2E4B9B 100%)!important;box-shadow:inset 0 0 0 200px rgba(234,238,246,0)!important}
+html body .finder .seg span::before{transition:box-shadow .5s cubic-bezier(.22,1,.36,1),background-color .5s cubic-bezier(.22,1,.36,1)!important}
+html body .finder .seg input:checked+span::before{box-shadow:none!important}
+html body .finder .seg span::after{transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)!important}
+html body .finder .seg label::after{transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),background-color .5s cubic-bezier(.22,1,.36,1)!important}
+html body .finder .fq-row legend span{box-shadow:none!important}
+
+/* industries rows: gradient layer fades in on ::before */
+@media (min-width:721px){
+  html body #itiles .itile{isolation:isolate;box-shadow:none!important;background:transparent!important;transition:background-color .5s cubic-bezier(.22,1,.36,1)!important}
+  html body #itiles .itile::before{content:''!important;display:block!important;position:absolute;inset:0;z-index:-1;width:auto!important;height:auto!important;margin:0!important;border-radius:inherit;background:linear-gradient(110deg,#1C2C5A 0%,#25397A 45%,#2E4B9B 100%)!important;opacity:0;transition:opacity .5s cubic-bezier(.22,1,.36,1)!important}
+  html body #itiles .itile:hover{background:rgba(255,255,255,.8)!important;box-shadow:none!important}
+  html body #itiles .itile.on,html body #itiles .itile.on:hover{background:transparent!important;box-shadow:none!important}
+  html body #itiles .itile.on::before{opacity:1}
+  html body #itiles .itile::after{transition:opacity .5s cubic-bezier(.22,1,.36,1)!important}
+  html body #itiles .itile h3{transition:color .5s cubic-bezier(.22,1,.36,1)!important}
+  html body #itiles .ii{box-shadow:inset 0 0 0 1px #E3E8F0!important;transition:background-color .5s cubic-bezier(.22,1,.36,1),color .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1)!important}
+  html body #itiles .itile.on .ii{background:rgba(255,255,255,.14)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)!important;color:#fff!important}
+  html body #itiles .iarr{transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)!important}
+  html body .ind-go{box-shadow:none!important}
+}
+html body #insights .ins-top{margin-bottom:clamp(36px,4vw,56px)!important}
+
+/* finder: gradient on a layer behind the tile (label::before) so unselected corners stay clean */
+html body .finder .seg label{isolation:isolate;border-radius:14px}
+html body .finder .seg label::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:14px;background:linear-gradient(125deg,#1C2C5A 0%,#25397A 55%,#2E4B9B 100%);opacity:0;transition:opacity .5s cubic-bezier(.22,1,.36,1)}
+html body .finder .seg label:has(input:checked)::before{opacity:1}
+html body .finder .seg span,html body .finder .seg label:hover span{background:#F4F6FA!important;box-shadow:none!important;transition:background-color .5s cubic-bezier(.22,1,.36,1),color .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)!important}
+html body .finder .seg label:hover span{background:#EAEEF6!important}
+html body .finder .seg input:checked+span,html body .finder .seg label:hover input:checked+span{background:transparent!important;box-shadow:none!important}
+
+
+/* finder tiles: one continuous hairline, softens on hover, disappears when selected */
+html body .finder .seg span{background:#F6F8FB!important;box-shadow:inset 0 0 0 1px #E4E8F0!important;transition:background-color .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1),color .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)!important}
+html body .finder .seg label:hover span{background:#EEF2F8!important;box-shadow:inset 0 0 0 1px #D3DAE6!important}
+html body .finder .seg input:checked+span,html body .finder .seg label:hover input:checked+span{background:transparent!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,0)!important}
+
+
+/* insights: a touch of glass on the white cards */
+html body #insights .acard.ap,html body #insights .acard.ap:hover{background:linear-gradient(160deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.84) 100%)!important;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),inset 0 1px 0 #fff!important;overflow:hidden;isolation:isolate}
+html body #insights .ap-more{background:rgba(255,255,255,.5)!important}
+html body #insights .acard.ap:hover .ap-more{background:#1C2C5A!important}
+
 </style>
 </head>
 <body>
@@ -3136,7 +3755,6 @@ html body #plans .door .xbtn{--p-bg:var(--grad);--p-hbg:var(--grad-h);--p-tx:#ff
 <section class="stmt px" id="approach">
 
   <p class="big" id="reveal">We look beyond the numbers, connecting finance, strategy, governance and international insight into one clear agenda for your business.</p>
-  <p class="sub">Financial information is most valuable when it helps leaders understand what is happening, why it matters and what action should follow.</p>
 </section>
 
 <section class="help px" id="services">
@@ -3208,6 +3826,18 @@ html body #plans .door .xbtn{--p-bg:var(--grad);--p-hbg:var(--grad-h);--p-tx:#ff
   <div class="itiles" id="itiles"></div>
 </section>
 
+<section class="trust px" id="clients" aria-labelledby="tr-h">
+  <!-- DEMO: logos are Logoipsum-style placeholders -->
+  <div class="tr-head">
+    <h2 class="d-lg" id="tr-h">Trusted by owners who run serious businesses.</h2>
+    <p>From first-generation founders to family groups and NRI-led companies, these are some of the businesses that rely on Growsic for financial clarity.</p>
+  </div>
+  <div class="tr-marquee" aria-label="Selected clients">
+    <div class="tm-row tm-l"><ul class="tm-track"><li class="tl tl-a" style="--lc:#E4572E"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><b>logoipsum</b></span></li><li class="tl tl-b" style="--lc:#2A9D8F"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><b>LOGOIPSUM</b></span></li><li class="tl tl-c" style="--lc:#6C5CE7"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z"/></svg><b>logoipsum</b></span></li><li class="tl tl-d" style="--lc:#F29E38"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg><b>Logoipsum</b></span></li><li class="tl tl-e" style="--lc:#1D7FE0"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg><b>logoipsum</b></span></li><li class="tl tl-a" style="--lc:#E4572E" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><b>logoipsum</b></span></li><li class="tl tl-b" style="--lc:#2A9D8F" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><b>LOGOIPSUM</b></span></li><li class="tl tl-c" style="--lc:#6C5CE7" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z"/></svg><b>logoipsum</b></span></li><li class="tl tl-d" style="--lc:#F29E38" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg><b>Logoipsum</b></span></li><li class="tl tl-e" style="--lc:#1D7FE0" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg><b>logoipsum</b></span></li><li aria-hidden="true" class="tl tl-a" style="--lc:#E4572E"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><b>logoipsum</b></span></li><li aria-hidden="true" class="tl tl-b" style="--lc:#2A9D8F"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><b>LOGOIPSUM</b></span></li><li aria-hidden="true" class="tl tl-c" style="--lc:#6C5CE7"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z"/></svg><b>logoipsum</b></span></li><li aria-hidden="true" class="tl tl-d" style="--lc:#F29E38"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg><b>Logoipsum</b></span></li><li aria-hidden="true" class="tl tl-e" style="--lc:#1D7FE0"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg><b>logoipsum</b></span></li><li class="tl tl-a" style="--lc:#E4572E" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><b>logoipsum</b></span></li><li class="tl tl-b" style="--lc:#2A9D8F" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><b>LOGOIPSUM</b></span></li><li class="tl tl-c" style="--lc:#6C5CE7" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z"/></svg><b>logoipsum</b></span></li><li class="tl tl-d" style="--lc:#F29E38" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg><b>Logoipsum</b></span></li><li class="tl tl-e" style="--lc:#1D7FE0" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg><b>logoipsum</b></span></li></ul></div>
+    <div class="tm-row tm-r"><ul class="tm-track"><li class="tl tl-f" style="--lc:#E84393"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><b>LOGO IPSUM</b></span></li><li class="tl tl-g" style="--lc:#00A676"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><b>logoipsum</b></span></li><li class="tl tl-h" style="--lc:#FF7A00"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><b>Logoipsum</b></span></li><li class="tl tl-a" style="--lc:#5B5BD6"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/></svg><b>logoipsum</b></span></li><li class="tl tl-b" style="--lc:#D62839"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg><b>LOGOIPSUM</b></span></li><li class="tl tl-f" style="--lc:#E84393" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><b>LOGO IPSUM</b></span></li><li class="tl tl-g" style="--lc:#00A676" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><b>logoipsum</b></span></li><li class="tl tl-h" style="--lc:#FF7A00" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><b>Logoipsum</b></span></li><li class="tl tl-a" style="--lc:#5B5BD6" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/></svg><b>logoipsum</b></span></li><li class="tl tl-b" style="--lc:#D62839" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg><b>LOGOIPSUM</b></span></li><li aria-hidden="true" class="tl tl-f" style="--lc:#E84393"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><b>LOGO IPSUM</b></span></li><li aria-hidden="true" class="tl tl-g" style="--lc:#00A676"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><b>logoipsum</b></span></li><li aria-hidden="true" class="tl tl-h" style="--lc:#FF7A00"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><b>Logoipsum</b></span></li><li aria-hidden="true" class="tl tl-a" style="--lc:#5B5BD6"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/></svg><b>logoipsum</b></span></li><li aria-hidden="true" class="tl tl-b" style="--lc:#D62839"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg><b>LOGOIPSUM</b></span></li><li class="tl tl-f" style="--lc:#E84393" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><b>LOGO IPSUM</b></span></li><li class="tl tl-g" style="--lc:#00A676" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><b>logoipsum</b></span></li><li class="tl tl-h" style="--lc:#FF7A00" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><b>Logoipsum</b></span></li><li class="tl tl-a" style="--lc:#5B5BD6" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/></svg><b>logoipsum</b></span></li><li class="tl tl-b" style="--lc:#D62839" aria-hidden="true"><span class="tl-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg><b>LOGOIPSUM</b></span></li></ul></div>
+  </div>
+</section>
+
 <section class="glob px" id="global">
   <div class="glob-head">
     <h2 class="d-lg">Global perspective. <br>Local understanding.</h2>
@@ -3219,14 +3849,13 @@ html body #plans .door .xbtn{--p-bg:var(--grad);--p-hbg:var(--grad-h);--p-tx:#ff
     <div class="cty" tabindex="0" data-tz="Europe/London"><img loading="lazy" src="../assets/img/city-london-1.jpg" alt="London"><div class="ct"><div><h3>London</h3><span class="role">Market support</span></div><span class="tm"></span></div></div>
     <div class="cty" tabindex="0" data-tz="America/New_York"><img loading="lazy" src="../assets/img/city-newyork-1.jpg" alt="New York"><div class="ct"><div><h3>New York</h3><span class="role">Market support</span></div><span class="tm"></span></div></div>
   </div>
-  <p class="note">Delivery arrangements and professional authorisation are confirmed for each engagement and may differ by jurisdiction.</p>
 </section>
 
 <section class="ins on-dark" id="insights">
   <div class="ins-top px">
     <h2 class="d-lg">Notes for owners <br>who run the numbers.</h2>
     <div class="ins-ctl">
-      <a class="ulink" href="#"><span class="ut"><i class="c" style="transition-delay:0ms">A</i><i class="c" style="transition-delay:14ms">l</i><i class="c" style="transition-delay:28ms">l</i><i class="c" style="transition-delay:42ms">&nbsp;</i><i class="c" style="transition-delay:56ms">i</i><i class="c" style="transition-delay:70ms">n</i><i class="c" style="transition-delay:84ms">s</i><i class="c" style="transition-delay:98ms">i</i><i class="c" style="transition-delay:112ms">g</i><i class="c" style="transition-delay:126ms">h</i><i class="c" style="transition-delay:140ms">t</i><i class="c" style="transition-delay:154ms">s</i></span><span class="ua"><span class="a1"><svg class="ia" viewBox="4 4 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="a2"><svg class="ia" viewBox="4 4 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></span></a>
+      <a class="xbtn ins-all" href="#"><span class="xl"><i class="c" style="transition-delay:0ms">A</i><i class="c" style="transition-delay:18ms">l</i><i class="c" style="transition-delay:36ms">l</i><i class="c" style="transition-delay:54ms">&nbsp;</i><i class="c" style="transition-delay:72ms">i</i><i class="c" style="transition-delay:90ms">n</i><i class="c" style="transition-delay:108ms">s</i><i class="c" style="transition-delay:126ms">i</i><i class="c" style="transition-delay:144ms">g</i><i class="c" style="transition-delay:162ms">h</i><i class="c" style="transition-delay:180ms">t</i><i class="c" style="transition-delay:198ms">s</i></span><span class="xa"><span class="a1"><svg class="ia" viewBox="4 4 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="a2"><svg class="ia" viewBox="4 4 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></span></a>
       <button class="cbtn" id="insPrev" aria-label="Previous articles"><svg class="ia back" viewBox="4 4 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       <button class="cbtn" id="insNext" aria-label="Next articles"><svg class="ia" viewBox="4 4 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>
@@ -3242,11 +3871,12 @@ html body #plans .door .xbtn{--p-bg:var(--grad);--p-hbg:var(--grad-h);--p-tx:#ff
   </section>
 
 <section class="cta px" id="contact">
-  <div class="cta-box">
-    <h2>What's the next decision for your business?</h2>
-    <div>
+  <div class="cta-box cz">
+    <div class="cz-art" aria-hidden="true"></div>
+    <div class="cz-main">
+      <h2>What's the next decision for your business?</h2>
       <p>Your next decision could shape the future of your business. Talk to Growsic about your financial, strategic or international priorities, in confidence.</p>
-      <a class="xbtn " href="#"><span class="xl"><i class="c" style="transition-delay:0ms">R</i><i class="c" style="transition-delay:18ms">e</i><i class="c" style="transition-delay:36ms">q</i><i class="c" style="transition-delay:54ms">u</i><i class="c" style="transition-delay:72ms">e</i><i class="c" style="transition-delay:90ms">s</i><i class="c" style="transition-delay:108ms">t</i><i class="c" style="transition-delay:126ms">&nbsp;</i><i class="c" style="transition-delay:144ms">a</i><i class="c" style="transition-delay:162ms">&nbsp;</i><i class="c" style="transition-delay:180ms">c</i><i class="c" style="transition-delay:198ms">o</i><i class="c" style="transition-delay:216ms">n</i><i class="c" style="transition-delay:234ms">s</i><i class="c" style="transition-delay:252ms">u</i><i class="c" style="transition-delay:270ms">l</i><i class="c" style="transition-delay:288ms">t</i><i class="c" style="transition-delay:306ms">a</i><i class="c" style="transition-delay:324ms">t</i><i class="c" style="transition-delay:342ms">i</i><i class="c" style="transition-delay:360ms">o</i><i class="c" style="transition-delay:378ms">n</i></span><span class="xa"><span class="a1"><svg class="ia" viewBox="4 4 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="a2"><svg class="ia" viewBox="4 4 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></span></a>
+      <a class="xbtn " href="#contact"><span class="xl"><i class="c" style="transition-delay:0ms">R</i><i class="c" style="transition-delay:18ms">e</i><i class="c" style="transition-delay:36ms">q</i><i class="c" style="transition-delay:54ms">u</i><i class="c" style="transition-delay:72ms">e</i><i class="c" style="transition-delay:90ms">s</i><i class="c" style="transition-delay:108ms">t</i><i class="c" style="transition-delay:126ms">&nbsp;</i><i class="c" style="transition-delay:144ms">a</i><i class="c" style="transition-delay:162ms">&nbsp;</i><i class="c" style="transition-delay:180ms">c</i><i class="c" style="transition-delay:198ms">o</i><i class="c" style="transition-delay:216ms">n</i><i class="c" style="transition-delay:234ms">s</i><i class="c" style="transition-delay:252ms">u</i><i class="c" style="transition-delay:270ms">l</i><i class="c" style="transition-delay:288ms">t</i><i class="c" style="transition-delay:306ms">a</i><i class="c" style="transition-delay:324ms">t</i><i class="c" style="transition-delay:342ms">i</i><i class="c" style="transition-delay:360ms">o</i><i class="c" style="transition-delay:378ms">n</i></span><span class="xa"><span class="a1"><svg class="ia" viewBox="4 4 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="a2"><svg class="ia" viewBox="4 4 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></span></a>
     </div>
   </div>
 </section>
@@ -3379,7 +4009,8 @@ document.getElementById('doors').innerHTML=PLANS.map((p,i)=>`
   <div class="dtile"><img class="dart" src="../assets/img/plan-${p.n.toLowerCase()}-card.jpg" alt="" onerror="this.remove()"><span class="dcad">${p.cad}</span></div>
   <div class="dbody"><h3>${p.n}</h3><p class="for">${p.for}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul>${XB(p.mid?'onblue':'','#contact','Ask about '+p.n)}</div>
 </article>`).join('');
-document.getElementById('itiles').innerHTML=INDS.map(([n,d,img],i)=>`<a class="itile" href="#contact"><img loading="lazy" ${IM(SLOTS.inds[i],img,700)} alt=""><h3>${n.replace('&','&amp;')}</h3><p>${d}</p></a>`).join('');
+const IIC=["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z\"/><path d=\"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\"/><path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0\"/><path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"/><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"/><path d=\"M15 2v2\"/><path d=\"M15 20v2\"/><path d=\"M2 15h2\"/><path d=\"M2 9h2\"/><path d=\"M20 15h2\"/><path d=\"M20 9h2\"/><path d=\"M9 2v2\"/><path d=\"M9 20v2\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\"/><path d=\"M3 6h18\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"M17 18h1\"/><path d=\"M12 18h1\"/><path d=\"M7 18h1\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"/><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"/><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"/><path d=\"M10 6h4\"/><path d=\"M10 10h4\"/><path d=\"M10 14h4\"/><path d=\"M10 18h4\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.9 16.1C1 12.2 1 5.8 4.9 1.9\"/><path d=\"M7.8 4.7a6.14 6.14 0 0 0-.8 7.5\"/><circle cx=\"12\" cy=\"9\" r=\"2\"/><path d=\"M16.2 4.8c2 2 2.26 5.11.8 7.47\"/><path d=\"M19.1 1.9a9.96 9.96 0 0 1 0 14.1\"/><path d=\"M9.5 18h5\"/><path d=\"m8 22 4-11 4 11\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/><path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 4v16\"/><path d=\"M2 8h18a2 2 0 0 1 2 2v10\"/><path d=\"M2 17h20\"/><path d=\"M6 8v9\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"/><path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\"/><path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/></svg>"];
+if(document.getElementById('itiles'))document.getElementById('itiles').innerHTML=INDS.map(([n,d,img],i)=>`<a class="itile" href="#contact"><img loading="lazy" ${IM(SLOTS.inds[i],img,700)} alt=""><span class="ii">${IIC[i]}</span><h3>${n.replace('&','&amp;')}</h3><p>${d}</p><span class="iarr"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></a>`).join('');
 document.querySelectorAll('.cty').forEach(c=>{['mouseenter','focus','click'].forEach(ev=>c.addEventListener(ev,()=>{document.querySelectorAll('.cty').forEach(o=>o.classList.toggle('on',o===c))}))});
 
 /* ===================== UI ===================== */
@@ -3571,6 +4202,20 @@ if(ANIM){
 })();
 
 
+
+/* industries: index + preview panel */
+(function(){const g=document.getElementById('itiles');if(!g)return;const tiles=[...g.querySelectorAll('.itile')];if(!tiles.length)return;
+  const p=document.createElement('div');p.className='ind-panel';p.setAttribute('aria-live','polite');
+  p.innerHTML='<span class="ind-k"></span><h3 class="ind-t"></h3><p class="ind-d"></p><a class="ind-go" href="#contact">Speak with an advisor<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>';
+  g.appendChild(p);const k=p.querySelector('.ind-k'),t=p.querySelector('.ind-t'),d=p.querySelector('.ind-d');let cur=-1,tm;
+  const set=i=>{if(i===cur)return;cur=i;tiles.forEach((x,j)=>x.classList.toggle('on',j===i));p.classList.add('swap');clearTimeout(tm);tm=setTimeout(()=>{k.textContent=String(i+1).padStart(2,'0')+' / '+String(tiles.length).padStart(2,'0');t.textContent=tiles[i].querySelector('h3').textContent;d.textContent=tiles[i].querySelector('p').textContent;p.classList.remove('swap')},REDUCE?0:180)};
+  tiles.forEach((x,i)=>{x.addEventListener('pointerenter',()=>set(i));x.addEventListener('focus',()=>set(i))});set(0);
+})();
+
+
+
+/* CTA: keep the photo's width tied to the banner height so it always sits bottom-right */
+(function(){const box=document.querySelector('.cta-box.cz');if(!box)return;const set=()=>box.style.setProperty('--czh',box.offsetHeight+'px');set();new ResizeObserver(set).observe(box)})();
 </script>
 </body>
 </html>
